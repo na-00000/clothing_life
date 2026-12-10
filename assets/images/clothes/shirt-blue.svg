@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" width="440" height="340">
+  <defs>
+    <linearGradient id="shirtG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7DD3FC"/><stop offset="55%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <filter id="sh3" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#0369A1" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <rect width="440" height="340" rx="26" fill="#F0F9FF"/>
+  <g filter="url(#sh3)">
+    <path d="M158 58 L220 76 L282 58 L364 128 L340 264 L298 258 L302 156 L292 294 L148 294 L138 156 L142 258 L100 264 L76 128 Z"
+          fill="url(#shirtG)" stroke="#0369A1" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Cuffs with cuff buttons -->
+    <polygon points="100,264 142,258 144,238 104,244" fill="#E0F2FE" stroke="#0369A1" stroke-width="3"/>
+    <polygon points="340,264 298,258 296,238 336,244" fill="#E0F2FE" stroke="#0369A1" stroke-width="3"/>
+    <!-- Collar crisp folded flaps -->
+    <polygon points="158,58 220,86 190,114 148,80" fill="#E0F2FE" stroke="#0369A1" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="282,58 220,86 250,114 292,80" fill="#E0F2FE" stroke="#0369A1" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Center stitched placket -->
+    <rect x="208" y="86" width="24" height="208" fill="#BAE6FD" stroke="#0369A1" stroke-width="3"/>
+    <!-- Realistic 4-hole buttons with cross thread -->
+    <g fill="#FEF08A" stroke="#B45309" stroke-width="2.5">
+      <circle cx="220" cy="116" r="8"/><circle cx="220" cy="158" r="8"/><circle cx="220" cy="200" r="8"/><circle cx="220" cy="242" r="8"/><circle cx="220" cy="276" r="8"/>
+    </g>
+    <!-- Chest pocket with stitch -->
+    <path d="M244 134 L282 134 L282 172 L263 184 L244 172 Z" fill="#0EA5E9" stroke="#0369A1" stroke-width="3"/>
+    <line x1="247" y1="141" x2="279" y2="141" stroke="#BAE6FD" stroke-width="2" stroke-dasharray="4 3"/>
+  </g>
+</svg>

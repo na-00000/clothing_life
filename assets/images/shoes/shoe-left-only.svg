@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" rx="24" fill="#ECFDF5"/>
+  <!-- Anatomically accurate LEFT sneaker ONLY (big toe & concave arch on RIGHT) -->
+  <path d="M222 40 C248 48 254 80 250 112 C244 146 226 168 228 196 C230 222 240 242 236 264 C230 294 180 296 170 266 C158 230 146 184 150 138 C154 84 188 32 222 40 Z"
+        fill="#FFFFFF" stroke="#1E3A8A" stroke-width="4.5"/>
+  <path d="M220 48 C240 56 244 84 240 112 C234 144 218 164 220 194 C222 220 230 238 226 258 C220 284 186 286 177 260 C166 226 156 184 159 140 C163 92 192 42 220 48 Z"
+        fill="#3B82F6" stroke="#1E3A8A" stroke-width="3.5"/>
+  <path d="M168 98 C178 58 200 44 220 48 C236 54 242 72 241 92 Q206 80 168 98 Z" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="3"/>
+  <path d="M178 176 C198 168 218 172 221 194 C224 222 226 252 206 268 C186 276 174 250 173 216 Z" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="3.5"/>
+  <circle cx="198" cy="222" r="24" fill="#16A34A"/>
+  <text x="198" y="230" font-family="sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">왼</text>
+  <!-- Left directional arrow -->
+  <path d="M114 160 L58 160" stroke="#16A34A" stroke-width="10" stroke-linecap="round"/>
+  <polygon points="40,160 70,142 70,178" fill="#16A34A"/>
+</svg>

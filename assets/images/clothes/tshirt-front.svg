@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" width="440" height="340">
+  <defs>
+    <linearGradient id="bgBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EFF6FF"/><stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <linearGradient id="teeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60A5FA"/><stop offset="50%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#1E3A8A" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="440" height="340" rx="26" fill="url(#bgBlue)"/>
+  <!-- Folding mat grid subtle -->
+  <rect x="24" y="24" width="392" height="292" rx="18" fill="#FFFFFF" opacity="0.55"/>
+  <!-- T-shirt main silhouette with realistic drape & shadow -->
+  <g filter="url(#softShadow)">
+    <path d="M148 64 L182 50 Q220 76 258 50 L292 64 L368 122 L332 174 L292 146 L292 286 Q220 295 148 286 L148 146 L108 174 L72 122 Z"
+          fill="url(#teeGrad)" stroke="#1E3A8A" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Subtle fabric shading under sleeves and hem -->
+    <path d="M148 146 L160 154 L156 284 L148 286 Z" fill="#1D4ED8" opacity="0.25"/>
+    <path d="M292 146 L280 154 L284 284 L292 286 Z" fill="#1D4ED8" opacity="0.25"/>
+    <!-- Ribbed neckline (clean outer collar) -->
+    <path d="M178 52 Q220 88 262 52" fill="none" stroke="#1E40AF" stroke-width="11" stroke-linecap="round"/>
+    <path d="M180 52 Q220 84 260 52" fill="none" stroke="#93C5FD" stroke-width="4" stroke-linecap="round"/>
+    <!-- Inner back neck crescent -->
+    <path d="M184 52 Q220 68 256 52 Q220 76 184 52 Z" fill="#1E3A8A" opacity="0.7"/>
+    <!-- Clean double-needle hem & sleeve finish (subtle, tidy) -->
+    <path d="M152 276 Q220 284 288 276" fill="none" stroke="#93C5FD" stroke-width="2" stroke-dasharray="5 3" opacity="0.75"/>
+    <line x1="78" y1="128" x2="112" y2="168" stroke="#93C5FD" stroke-width="2" stroke-dasharray="4 3" opacity="0.75"/>
+    <line x1="362" y1="128" x2="328" y2="168" stroke="#93C5FD" stroke-width="2" stroke-dasharray="4 3" opacity="0.75"/>
+    <!-- Crisp printed chest emblem (indicates OUTSIDE/FRONT) -->
+    <circle cx="220" cy="166" r="42" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="3.5"/>
+    <circle cx="220" cy="166" r="35" fill="#EFF6FF" stroke="#60A5FA" stroke-width="2"/>
+    <polygon points="220,137 229,156 250,159 235,173 239,193 220,183 201,193 205,173 190,159 211,156"
+             fill="#FACC15" stroke="#B45309" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+  <!-- Clear visual cue badge -->
+  <rect x="280" y="20" width="140" height="38" rx="19" fill="#15803D"/>
+  <text x="350" y="45" font-family="sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle">겉면 · 선명한 무늬</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" rx="24" fill="#FDF2F8"/>
+  <!-- Pink cherry blossom flower -->
+  <g transform="translate(200,152)">
+    <circle cx="0" cy="-58" r="42" fill="#F9A8D4" stroke="#DB2777" stroke-width="4"/>
+    <circle cx="56" cy="-18" r="42" fill="#F9A8D4" stroke="#DB2777" stroke-width="4"/>
+    <circle cx="34" cy="48" r="42" fill="#F9A8D4" stroke="#DB2777" stroke-width="4"/>
+    <circle cx="-34" cy="48" r="42" fill="#F9A8D4" stroke="#DB2777" stroke-width="4"/>
+    <circle cx="-56" cy="-18" r="42" fill="#F9A8D4" stroke="#DB2777" stroke-width="4"/>
+    <circle cx="0" cy="0" r="28" fill="#FDE047" stroke="#CA8A04" stroke-width="4"/>
+  </g>
+  <!-- Green sprout leaves -->
+  <ellipse cx="96" cy="248" rx="34" ry="18" fill="#4ADE80" stroke="#15803D" stroke-width="4" transform="rotate(-28 96 248)"/>
+  <ellipse cx="304" cy="248" rx="34" ry="18" fill="#4ADE80" stroke="#15803D" stroke-width="4" transform="rotate(28 304 248)"/>
+</svg>

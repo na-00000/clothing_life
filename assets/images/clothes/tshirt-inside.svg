@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" width="440" height="340">
+  <defs>
+    <linearGradient id="bgWarm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFBEB"/><stop offset="100%" stop-color="#FEF3C7"/>
+    </linearGradient>
+    <linearGradient id="insideGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#BFDBFE"/><stop offset="100%" stop-color="#93C5FD"/>
+    </linearGradient>
+    <filter id="sh2" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#92400E" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="440" height="340" rx="26" fill="url(#bgWarm)"/>
+  <g filter="url(#sh2)">
+    <path d="M148 64 L182 50 Q220 76 258 50 L292 64 L368 122 L332 174 L292 146 L292 286 Q220 295 148 286 L148 146 L108 174 L72 122 Z"
+          fill="url(#insideGrad)" stroke="#1E3A8A" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Faded reverse print showing dimly through inside fabric -->
+    <circle cx="220" cy="166" r="36" fill="#FFFFFF" opacity="0.28"/>
+    <!-- Thick exposed overlock seam allowances (박음질 시접) -->
+    <path d="M159 144 L159 282" stroke="#1E3A8A" stroke-width="5" stroke-dasharray="8 5"/>
+    <path d="M152 148 L166 154 M152 172 L166 178 M152 196 L166 202 M152 220 L166 226 M152 244 L166 250 M152 268 L166 274" stroke="#3B82F6" stroke-width="2.5"/>
+    <path d="M281 144 L281 282" stroke="#1E3A8A" stroke-width="5" stroke-dasharray="8 5"/>
+    <path d="M274 154 L288 148 M274 178 L288 172 M274 202 L288 196 M274 226 L288 220 M274 250 L288 244 M274 274 L288 268" stroke="#3B82F6" stroke-width="2.5"/>
+    <!-- Shoulder & armhole inner seams -->
+    <path d="M148 66 L182 54 M258 54 L292 66" stroke="#1E3A8A" stroke-width="4" stroke-dasharray="6 4"/>
+    <path d="M148 146 Q165 104 152 68" fill="none" stroke="#1E3A8A" stroke-width="4" stroke-dasharray="7 5"/>
+    <path d="M292 146 Q275 104 288 68" fill="none" stroke="#1E3A8A" stroke-width="4" stroke-dasharray="7 5"/>
+    <path d="M152 272 Q220 280 288 272" fill="none" stroke="#1E3A8A" stroke-width="4" stroke-dasharray="8 5"/>
+    <!-- Prominent Neck Brand/Size Tag (목 상표) -->
+    <rect x="196" y="70" width="48" height="36" rx="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="3.5"/>
+    <text x="220" y="86" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">SIZE 95</text>
+    <line x1="204" y1="95" x2="236" y2="95" stroke="#64748B" stroke-width="2.5"/>
+    <!-- Prominent Side Washing Care Label (세탁 라벨) -->
+    <rect x="242" y="200" width="38" height="54" rx="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="3.5"/>
+    <path d="M250 214 L254 224 L268 224 L272 214" fill="none" stroke="#334155" stroke-width="2"/>
+    <text x="261" y="222" font-family="sans-serif" font-size="8" font-weight="bold" fill="#334155" text-anchor="middle">30°</text>
+    <line x1="249" y1="234" x2="273" y2="234" stroke="#64748B" stroke-width="2"/>
+    <line x1="249" y1="243" x2="269" y2="243" stroke="#64748B" stroke-width="2"/>
+  </g>
+  <!-- Highlight callout circles -->
+  <circle cx="220" cy="88" r="32" fill="none" stroke="#DC2626" stroke-width="4" stroke-dasharray="7 4"/>
+  <circle cx="261" cy="227" r="32" fill="none" stroke="#DC2626" stroke-width="4" stroke-dasharray="7 4"/>
+  <rect x="268" y="18" width="154" height="38" rx="19" fill="#DC2626"/>
+  <text x="345" y="43" font-family="sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle">안쪽 · 상표와 시접</text>
+</svg>

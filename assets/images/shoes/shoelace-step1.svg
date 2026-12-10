@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" width="440" height="340">
+  <defs>
+    <linearGradient id="snk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#DBEAFE"/><stop offset="100%" stop-color="#93C5FD"/></linearGradient>
+  </defs>
+  <rect width="440" height="340" rx="26" fill="#EFF6FF"/>
+  <rect x="20" y="16" width="170" height="38" rx="19" fill="#2563EB"/>
+  <text x="105" y="41" font-family="sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1단계: X자 교차</text>
+  <!-- Sneaker toe & padded tongue -->
+  <rect x="116" y="74" width="208" height="214" rx="56" fill="url(#snk1)" stroke="#1E3A8A" stroke-width="5"/>
+  <rect x="158" y="96" width="124" height="172" rx="28" fill="#EFF6FF" stroke="#60A5FA" stroke-width="3.5"/>
+  <!-- Metallic Eyelets -->
+  <g fill="#1E3A8A" stroke="#FFFFFF" stroke-width="3">
+    <circle cx="154" cy="146" r="10"/><circle cx="286" cy="146" r="10"/>
+    <circle cx="154" cy="212" r="10"/><circle cx="286" cy="212" r="10"/>
+  </g>
+  <!-- Red & Yellow laces crossing in X with woven aglets -->
+  <path d="M154 212 L286 146 L338 96" fill="none" stroke="#DC2626" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M154 212 L286 146 L338 96" fill="none" stroke="#FCA5A5" stroke-width="4" stroke-dasharray="7 7" stroke-linecap="round"/>
+  <path d="M286 212 L154 146 L102 96" fill="none" stroke="#D97706" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M286 212 L154 146 L102 96" fill="none" stroke="#FDE047" stroke-width="4" stroke-dasharray="7 7" stroke-linecap="round"/>
+  <circle cx="220" cy="179" r="28" fill="none" stroke="#16A34A" stroke-width="4.5" stroke-dasharray="7 4"/>
+  <text x="220" y="320" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1E3A8A" text-anchor="middle">빨간·노란 끈을 X자로 교차하고 한 번 묶어요</text>
+</svg>

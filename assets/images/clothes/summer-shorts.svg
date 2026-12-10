@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" rx="24" fill="#FFFBEB"/>
+  <!-- Sun -->
+  <circle cx="335" cy="60" r="28" fill="#FACC15" stroke="#D97706" stroke-width="4"/>
+  <!-- Short-sleeve tee -->
+  <path d="M125 48 L155 42 Q180 58 205 42 L235 48 L272 80 L252 110 L230 96 L230 170 L130 170 L130 96 L108 110 L88 80 Z"
+        fill="#FB923C" stroke="#9A3412" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Shorts -->
+  <path d="M132 182 L228 182 L242 280 L190 280 L180 232 L170 280 L118 280 Z"
+        fill="#2563EB" stroke="#1E3A8A" stroke-width="4.5" stroke-linejoin="round"/>
+  <line x1="132" y1="198" x2="228" y2="198" stroke="#93C5FD" stroke-width="3"/>
+</svg>

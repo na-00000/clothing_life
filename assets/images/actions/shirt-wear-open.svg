@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" width="440" height="340">
+  <rect width="440" height="340" rx="26" fill="#F0F9FF"/>
+  <!-- Open unbuttoned blue shirt ready to wear (arms going into sleeves) -->
+  <path d="M150 54 L196 76 L196 292 L144 292 L134 156 L138 258 L94 264 L72 126 Z" fill="#7DD3FC" stroke="#0369A1" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M290 54 L244 76 L244 292 L296 292 L306 156 L302 258 L346 264 L368 126 Z" fill="#38BDF8" stroke="#0369A1" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Wide open center gap showing undershirt -->
+  <rect x="196" y="76" width="48" height="216" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <!-- Collar halves open -->
+  <polygon points="150,54 196,78 176,108 142,80" fill="#E0F2FE" stroke="#0369A1" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="290,54 244,78 264,108 298,80" fill="#E0F2FE" stroke="#0369A1" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Arrows showing putting arms into both sleeves -->
+  <path d="M56 172 L96 156" stroke="#EA580C" stroke-width="8" stroke-linecap="round"/>
+  <polygon points="112,150 88,144 96,168" fill="#EA580C"/>
+  <path d="M384 172 L344 156" stroke="#EA580C" stroke-width="8" stroke-linecap="round"/>
+  <polygon points="328,150 352,144 344,168" fill="#EA580C"/>
+  <!-- Unfastened yellow buttons along right edge -->
+  <circle cx="256" cy="124" r="7" fill="#FEF08A" stroke="#B45309" stroke-width="2.5"/>
+  <circle cx="256" cy="176" r="7" fill="#FEF08A" stroke="#B45309" stroke-width="2.5"/>
+  <circle cx="256" cy="228" r="7" fill="#FEF08A" stroke="#B45309" stroke-width="2.5"/>
+</svg>

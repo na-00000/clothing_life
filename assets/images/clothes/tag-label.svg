@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" rx="24" fill="#FEF2F2"/>
+  <!-- Soft fabric strip at top -->
+  <rect x="64" y="34" width="272" height="52" rx="14" fill="#93C5FD" stroke="#1E3A8A" stroke-width="4.5"/>
+  <line x1="78" y1="74" x2="322" y2="74" stroke="#1E3A8A" stroke-width="3.5" stroke-dasharray="8 6"/>
+  <!-- Large white sewn care/brand label tag -->
+  <rect x="128" y="72" width="144" height="196" rx="12" fill="#FFFFFF" stroke="#DC2626" stroke-width="5"/>
+  <rect x="148" y="96" width="104" height="38" rx="8" fill="#FEE2E2"/>
+  <text x="200" y="122" font-family="sans-serif" font-size="22" font-weight="700" fill="#B91C1C" text-anchor="middle">SIZE 95</text>
+  <!-- Laundry care symbols on label -->
+  <path d="M164 162 L172 184 L228 184 L236 162" fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round"/>
+  <text x="200" y="179" font-family="sans-serif" font-size="14" font-weight="700" fill="#334155" text-anchor="middle">30°C</text>
+  <line x1="154" y1="210" x2="246" y2="210" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+  <line x1="154" y1="230" x2="226" y2="230" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+</svg>

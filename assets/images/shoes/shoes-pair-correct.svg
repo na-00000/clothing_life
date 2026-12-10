@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" width="440" height="340">
+  <defs>
+    <linearGradient id="bgShoeOk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F0FDF4"/><stop offset="100%" stop-color="#DCFCE7"/>
+    </linearGradient>
+    <linearGradient id="snkUpper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60A5FA"/><stop offset="55%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <filter id="shoeSh" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#1E3A8A" flood-opacity="0.2"/>
+    </filter>
+    <!-- Anatomically accurate LEFT SNEAKER centered around x=145 (big toe on RIGHT/inner side, concave arch on RIGHT/inner side, convex outer curve on LEFT) -->
+    <g id="accurateLeftShoe">
+      <!-- Outer white rubber sole rim -->
+      <path d="M168 44 C192 52 198 84 194 114 C188 148 170 168 172 196 C174 222 184 242 180 264 C174 294 126 296 116 266 C104 230 92 184 96 138 C100 84 134 36 168 44 Z"
+            fill="#FFFFFF" stroke="#1E3A8A" stroke-width="4.5" stroke-linejoin="round"/>
+      <!-- Blue sneaker upper body -->
+      <path d="M166 52 C186 60 190 88 186 115 C180 146 164 166 166 195 C168 220 176 238 173 259 C168 284 132 286 123 260 C112 226 102 184 105 140 C109 92 138 46 166 52 Z"
+            fill="url(#snkUpper)" stroke="#1E3A8A" stroke-width="3.5" stroke-linejoin="round"/>
+      <!-- Asymmetric rubber toe cap (higher on big-toe inner right side) -->
+      <path d="M114 102 C124 62 146 48 166 52 C182 58 188 76 187 96 Q152 84 114 102 Z"
+            fill="#F8FAFC" stroke="#1E3A8A" stroke-width="3"/>
+      <!-- Sneaker tongue & crisscross laces -->
+      <path d="M126 104 Q152 94 176 104 L168 174 L124 174 Z" fill="#DBEAFE" stroke="#1E40AF" stroke-width="2.5"/>
+      <g stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round">
+        <line x1="128" y1="118" x2="172" y2="132"/><line x1="172" y1="118" x2="128" y2="132"/>
+        <line x1="127" y1="142" x2="168" y2="156"/><line x1="168" y1="142" x2="127" y2="156"/>
+      </g>
+      <!-- Padded ankle collar & insole -->
+      <path d="M123 176 C144 168 164 172 167 194 C170 222 172 252 152 268 C132 276 120 250 119 216 C118 194 118 182 123 176 Z"
+            fill="#1E3A8A"/>
+      <path d="M128 184 C144 178 158 182 160 198 C162 222 164 246 149 258 C134 264 126 244 125 216 C124 198 125 188 128 184 Z"
+            fill="#EFF6FF"/>
+      <!-- Inner-side matching green half-circle sticker (points toward center/right) -->
+      <path d="M160 206 A13 13 0 0 0 160 232 Z" fill="#16A34A"/>
+    </g>
+  </defs>
+
+  <rect width="440" height="340" rx="26" fill="url(#bgShoeOk)"/>
+  <g filter="url(#shoeSh)">
+    <!-- Left Shoe on LEFT side -->
+    <use href="#accurateLeftShoe"/>
+    <!-- Right Shoe on RIGHT side (exact mirror across x=220!) -->
+    <g transform="translate(440, 0) scale(-1, 1)">
+      <use href="#accurateLeftShoe"/>
+    </g>
+  </g>
+
+  <!-- Subtle arch-curve visual cue in center between the two concave medial arches -->
+  <path d="M196 154 Q182 184 196 214" fill="none" stroke="#16A34A" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <path d="M244 154 Q258 184 244 214" fill="none" stroke="#16A34A" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <!-- Left / Right foot floor markers -->
+  <circle cx="146" cy="312" r="16" fill="#16A34A"/>
+  <text x="146" y="318" font-family="sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">왼</text>
+  <circle cx="294" cy="312" r="16" fill="#EA580C"/>
+  <text x="294" y="318" font-family="sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">오</text>
+</svg>

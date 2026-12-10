@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" rx="24" fill="#F0FDF4"/>
+  <!-- Track jacket -->
+  <path d="M132 45 L228 45 L278 90 L264 162 L235 156 L235 108 L230 172 L130 172 L125 108 L125 156 L96 162 L82 90 Z"
+        fill="#16A34A" stroke="#14532D" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Sport stripes -->
+  <line x1="180" y1="45" x2="180" y2="172" stroke="#FFFFFF" stroke-width="5"/>
+  <line x1="92" y1="88" x2="108" y2="154" stroke="#FFFFFF" stroke-width="5"/>
+  <line x1="268" y1="88" x2="252" y2="154" stroke="#FFFFFF" stroke-width="5"/>
+  <!-- Track pants -->
+  <path d="M135 182 L225 182 L238 286 L192 286 L180 225 L168 286 L122 286 Z"
+        fill="#15803D" stroke="#14532D" stroke-width="4.5" stroke-linejoin="round"/>
+  <line x1="138" y1="186" x2="128" y2="282" stroke="#FFFFFF" stroke-width="4"/>
+  <line x1="222" y1="186" x2="232" y2="282" stroke="#FFFFFF" stroke-width="4"/>
+  <!-- Soccer ball icon -->
+  <circle cx="325" cy="240" r="32" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/>
+  <polygon points="325,222 338,232 333,248 317,248 312,232" fill="#1E293B"/>
+</svg>

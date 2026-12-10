@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" rx="24" fill="#E0F2FE"/>
+  <!-- Machine body -->
+  <rect x="95" y="38" width="210" height="252" rx="18" fill="#FFFFFF" stroke="#334155" stroke-width="5"/>
+  <!-- Top control panel -->
+  <line x1="95" y1="95" x2="305" y2="95" stroke="#334155" stroke-width="4"/>
+  <!-- Detergent drawer -->
+  <rect x="112" y="54" width="60" height="26" rx="6" fill="#BAE6FD" stroke="#0284C7" stroke-width="3"/>
+  <!-- Dial & Start button -->
+  <circle cx="215" cy="67" r="14" fill="#E2E8F0" stroke="#334155" stroke-width="3"/>
+  <circle cx="268" cy="67" r="14" fill="#22C55E" stroke="#14532D" stroke-width="3"/>
+  <!-- Drum door -->
+  <circle cx="200" cy="192" r="68" fill="#CBD5E1" stroke="#334155" stroke-width="5"/>
+  <circle cx="200" cy="192" r="50" fill="#38BDF8" stroke="#0369A1" stroke-width="4"/>
+  <!-- Water wave & bubbles -->
+  <path d="M153 200 Q175 182 200 200 Q225 218 247 200 L247 238 L153 238 Z" fill="#0284C7" opacity="0.5"/>
+  <circle cx="182" cy="175" r="8" fill="#FFFFFF" opacity="0.9"/>
+  <circle cx="214" cy="168" r="6" fill="#FFFFFF" opacity="0.9"/>
+  <circle cx="225" cy="190" r="9" fill="#FFFFFF" opacity="0.8"/>
+  <!-- Detergent bottle next to machine -->
+  <rect x="320" y="185" width="52" height="95" rx="12" fill="#3B82F6" stroke="#1E3A8A" stroke-width="4"/>
+  <rect x="334" y="168" width="24" height="18" rx="4" fill="#FACC15" stroke="#92400E" stroke-width="3"/>
+  <text x="346" y="240" font-family="sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle">세제</text>
+</svg>

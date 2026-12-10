@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" rx="24" fill="#FEFCE8"/>
+  <circle cx="200" cy="164" r="102" fill="#FDE047" stroke="#CA8A04" stroke-width="6"/>
+  <!-- Joyful laughing eyes -->
+  <path d="M148 148 Q166 126 184 148" fill="none" stroke="#1E293B" stroke-width="8" stroke-linecap="round"/>
+  <path d="M216 148 Q234 126 252 148" fill="none" stroke="#1E293B" stroke-width="8" stroke-linecap="round"/>
+  <!-- Rosy cheeks -->
+  <circle cx="142" cy="176" r="14" fill="#FB7185" opacity="0.65"/>
+  <circle cx="258" cy="176" r="14" fill="#FB7185" opacity="0.65"/>
+  <!-- Big happy smile -->
+  <path d="M154 182 Q200 236 246 182 Z" fill="#EF4444" stroke="#991B1B" stroke-width="5" stroke-linejoin="round"/>
+  <text x="64" y="92" font-size="40" fill="#EC4899">♪</text>
+  <text x="308" y="98" font-size="40" fill="#2563EB">♫</text>
+</svg>

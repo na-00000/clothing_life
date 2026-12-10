@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" rx="24" fill="#FFF7ED"/>
+  <!-- Bright orange short-sleeve summer T-shirt ONLY -->
+  <path d="M132 62 L166 50 Q200 76 234 50 L268 62 L338 112 L306 158 L266 134 L266 266 Q200 274 134 266 L134 134 L94 158 L62 112 Z"
+        fill="#FB923C" stroke="#9A3412" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M164 52 Q200 82 236 52" fill="none" stroke="#C2410C" stroke-width="9" stroke-linecap="round"/>
+  <path d="M166 52 Q200 78 234 52" fill="none" stroke="#FFEDD5" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Crisp horizontal summer stripe -->
+  <rect x="136" y="144" width="128" height="22" fill="#FFFFFF" opacity="0.85"/>
+  <rect x="136" y="180" width="128" height="14" fill="#FED7AA"/>
+</svg>

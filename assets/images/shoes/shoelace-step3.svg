@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" width="440" height="340">
+  <rect width="440" height="340" rx="26" fill="#FEFCE8"/>
+  <rect x="20" y="16" width="204" height="38" rx="19" fill="#D97706"/>
+  <text x="122" y="41" font-family="sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3단계: 반대 끈 감기</text>
+  <rect x="116" y="88" width="208" height="198" rx="54" fill="#FEF9C3" stroke="#854D0E" stroke-width="5"/>
+  <rect x="158" y="106" width="124" height="162" rx="26" fill="#FFFBEB" stroke="#FDE047" stroke-width="3"/>
+  <!-- Red loop -->
+  <path d="M210 198 C134 170 118 82 170 72 C216 64 222 152 218 196" fill="none" stroke="#DC2626" stroke-width="16" stroke-linecap="round"/>
+  <!-- Yellow lace wrapping around base of red loop -->
+  <path d="M230 202 C298 190 308 128 232 140 C190 148 198 188 248 192" fill="none" stroke="#D97706" stroke-width="16" stroke-linecap="round"/>
+  <path d="M230 202 C298 190 308 128 232 140 C190 148 198 188 248 192" fill="none" stroke="#FDE047" stroke-width="4" stroke-dasharray="7 7" stroke-linecap="round"/>
+  <!-- Wrap direction curved arrow -->
+  <path d="M312 118 Q274 82 232 108" fill="none" stroke="#2563EB" stroke-width="8" stroke-linecap="round"/>
+  <polygon points="218,118 232,96 244,114" fill="#2563EB"/>
+  <text x="220" y="320" font-family="sans-serif" font-size="17" font-weight="bold" fill="#854D0E" text-anchor="middle">노란 끈으로 고리를 감아 구멍으로 밀어 넣어요</text>
+</svg>

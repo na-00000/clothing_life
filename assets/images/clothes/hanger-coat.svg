@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" rx="24" fill="#ECFEFF"/>
+  <!-- Closet rod -->
+  <line x1="30" y1="45" x2="370" y2="45" stroke="#64748B" stroke-width="10" stroke-linecap="round"/>
+  <!-- Hanger hook -->
+  <path d="M200 45 C200 22 222 22 222 38 C222 48 200 52 200 68" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+  <path d="M115 112 L200 68 L285 112" fill="none" stroke="#92400E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Coat hanging -->
+  <path d="M128 106 L272 106 L305 160 L292 265 L258 260 L260 175 L255 280 L145 280 L140 175 L142 260 L108 265 L95 160 Z"
+        fill="#6366F1" stroke="#312E81" stroke-width="5" stroke-linejoin="round"/>
+  <line x1="200" y1="106" x2="200" y2="280" stroke="#312E81" stroke-width="4"/>
+  <circle cx="185" cy="160" r="6" fill="#E0E7FF"/>
+  <circle cx="185" cy="205" r="6" fill="#E0E7FF"/>
+</svg>

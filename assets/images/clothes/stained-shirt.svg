@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" rx="24" fill="#FEF2F2"/>
+  <!-- White T-shirt with visible stain & wrinkles -->
+  <path d="M135 65 L165 55 Q200 78 235 55 L265 65 L325 110 L295 155 L262 135 L262 265 Q200 272 138 265 L138 135 L105 155 L75 110 Z"
+        fill="#FFFFFF" stroke="#334155" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Big brown/orange food stain -->
+  <path d="M170 155 Q190 135 210 152 Q232 162 218 188 Q205 212 178 198 Q155 186 170 155 Z"
+        fill="#B45309" opacity="0.85"/>
+  <circle cx="228" cy="142" r="9" fill="#B45309" opacity="0.8"/>
+  <circle cx="158" cy="204" r="7" fill="#B45309" opacity="0.8"/>
+  <!-- Magnifying circle alert -->
+  <circle cx="195" cy="175" r="46" fill="none" stroke="#DC2626" stroke-width="5" stroke-dasharray="10 6"/>
+  <rect x="268" y="25" width="112" height="36" rx="18" fill="#DC2626"/>
+  <text x="324" y="49" font-family="sans-serif" font-size="18" font-weight="bold" fill="#FFFFFF" text-anchor="middle">얼룩 발견!</text>
+</svg>

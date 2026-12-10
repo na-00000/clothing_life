@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" rx="24" fill="#EEF2FF"/>
+  <!-- Blazer -->
+  <path d="M140 50 L260 50 L322 110 L306 240 L268 235 L270 145 L264 272 L136 272 L130 145 L132 235 L94 240 L78 110 Z"
+        fill="#1E3A8A" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+  <!-- White inner shirt V -->
+  <polygon points="168,50 232,50 200,152" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+  <!-- Necktie -->
+  <polygon points="193,65 207,65 212,135 200,152 188,135" fill="#DC2626" stroke="#7F1D1D" stroke-width="2.5"/>
+  <!-- Name tag badge -->
+  <rect x="218" y="135" width="34" height="16" rx="3" fill="#FACC15" stroke="#0F172A" stroke-width="2"/>
+  <!-- Buttons -->
+  <circle cx="200" cy="182" r="6" fill="#FDE047" stroke="#0F172A" stroke-width="2"/>
+  <circle cx="200" cy="222" r="6" fill="#FDE047" stroke="#0F172A" stroke-width="2"/>
+</svg>

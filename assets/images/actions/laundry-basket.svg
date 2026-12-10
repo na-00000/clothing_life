@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" rx="24" fill="#FFFBEB"/>
+  <!-- Clothes peeking out of basket -->
+  <path d="M112 134 Q148 76 196 102 Q242 74 288 134 Z" fill="#60A5FA" stroke="#1E3A8A" stroke-width="4.5"/>
+  <path d="M158 134 Q202 86 266 134 Z" fill="#FB923C" stroke="#9A3412" stroke-width="4"/>
+  <!-- Woven Laundry Basket -->
+  <path d="M74 134 L326 134 L296 276 L104 276 Z" fill="#FDE047" stroke="#92400E" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="64" y="118" width="272" height="24" rx="12" fill="#F59E0B" stroke="#92400E" stroke-width="4.5"/>
+  <!-- Basket ventilation slats -->
+  <rect x="116" y="168" width="28" height="78" rx="12" fill="#FEF9C3" stroke="#B45309" stroke-width="3.5"/>
+  <rect x="164" y="168" width="28" height="78" rx="12" fill="#FEF9C3" stroke="#B45309" stroke-width="3.5"/>
+  <rect x="212" y="168" width="28" height="78" rx="12" fill="#FEF9C3" stroke="#B45309" stroke-width="3.5"/>
+  <rect x="260" y="168" width="28" height="78" rx="12" fill="#FEF9C3" stroke="#B45309" stroke-width="3.5"/>
+</svg>

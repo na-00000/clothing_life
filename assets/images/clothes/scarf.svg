@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" rx="24" fill="#FEF2F2"/>
+  <!-- Warm knitted red-and-cream striped scarf -->
+  <path d="M105 90 Q200 66 295 90 Q315 112 295 142 Q200 166 105 142 Q85 112 105 90 Z" fill="#EF4444" stroke="#991B1B" stroke-width="5"/>
+  <!-- Left hanging tail -->
+  <path d="M128 134 L106 254 L174 260 L190 144 Z" fill="#DC2626" stroke="#991B1B" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Right hanging tail -->
+  <path d="M214 142 L226 266 L294 256 L276 134 Z" fill="#EF4444" stroke="#991B1B" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Cozy cream knit stripes -->
+  <path d="M120 186 L184 192 M114 216 L178 222" stroke="#FEF3C7" stroke-width="10" stroke-linecap="round"/>
+  <path d="M220 188 L284 182 M224 218 L288 212" stroke="#FEF3C7" stroke-width="10" stroke-linecap="round"/>
+  <!-- Fringe tassels -->
+  <g stroke="#991B1B" stroke-width="5" stroke-linecap="round">
+    <line x1="112" y1="256" x2="108" y2="282"/><line x1="132" y1="258" x2="128" y2="284"/><line x1="152" y1="260" x2="148" y2="286"/><line x1="168" y1="260" x2="165" y2="286"/>
+    <line x1="234" y1="264" x2="236" y2="290"/><line x1="254" y1="262" x2="256" y2="288"/><line x1="274" y1="260" x2="276" y2="286"/><line x1="288" y1="258" x2="292" y2="284"/>
+  </g>
+</svg>

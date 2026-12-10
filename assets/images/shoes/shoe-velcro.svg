@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" rx="24" fill="#EFF6FF"/>
+  <!-- Velcro sneaker -->
+  <path d="M70 185 L122 128 L195 135 L252 178 L328 190 Q348 200 342 228 L68 228 Z"
+        fill="#0EA5E9" stroke="#0369A1" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="64" y="226" width="282" height="24" rx="10" fill="#FFFFFF" stroke="#0369A1" stroke-width="4.5"/>
+  <!-- Two bright Velcro straps -->
+  <rect x="172" y="148" width="68" height="20" rx="8" fill="#FACC15" stroke="#B45309" stroke-width="3.5" transform="rotate(20 206 158)"/>
+  <rect x="208" y="170" width="66" height="20" rx="8" fill="#FACC15" stroke="#B45309" stroke-width="3.5" transform="rotate(20 241 180)"/>
+  <rect x="95" y="268" width="210" height="34" rx="17" fill="#0369A1"/>
+  <text x="200" y="291" font-family="sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF" text-anchor="middle">찍찍이(벨크로) 꼭 붙이기</text>
+</svg>

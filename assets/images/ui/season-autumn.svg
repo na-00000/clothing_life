@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" rx="24" fill="#FFF7ED"/>
+  <!-- Vivid Maple Leaf -->
+  <path d="M200 42 L222 108 L286 86 L256 146 L312 164 L244 198 L254 236 L206 218 L206 278 L194 278 L194 218 L146 236 L156 198 L88 164 L144 146 L114 86 L178 108 Z"
+        fill="#EA580C" stroke="#9A3412" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M200 72 L200 220 M200 156 L142 128 M200 156 L258 128 M200 188 L156 184 M200 188 L244 184"
+        stroke="#FED7AA" stroke-width="4" stroke-linecap="round"/>
+</svg>

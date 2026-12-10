@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" width="440" height="340">
+  <defs>
+    <linearGradient id="bgWood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FEF3C7"/><stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <linearGradient id="navyTw" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E4E5F"/><stop offset="55%" stop-color="#153E4D"/><stop offset="100%" stop-color="#0F2D38"/>
+    </linearGradient>
+    <filter id="twSh2" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#0F2D38" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <rect width="440" height="340" rx="26" fill="url(#bgWood)"/>
+  <g filter="url(#twSh2)">
+    <!-- Finished vertical tucked hotel-style towel packet (matching photo 6) -->
+    <rect x="142" y="48" width="156" height="244" rx="22" fill="url(#navyTw)" stroke="#0A222B" stroke-width="4.5"/>
+    <!-- Tucked right-side pocket flap seam -->
+    <path d="M256 50 L256 290" stroke="#081A22" stroke-width="5"/>
+    <path d="M248 54 L248 286" stroke="#3B7A8C" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.7"/>
+    <!-- Folded edge thickness on right side -->
+    <path d="M262 62 Q284 62 288 84 L288 256 Q284 278 262 278" fill="none" stroke="#2D6A7C" stroke-width="4" opacity="0.7"/>
+    <!-- Subtle terry texture dots & moon emblem peek -->
+    <path d="M188 158 A16 16 0 1 0 206 178 A12 12 0 1 1 188 158 Z" fill="#FEF08A" opacity="0.88"/>
+    <circle cx="212" cy="156" r="2.5" fill="#FEF08A"/>
+    <circle cx="218" cy="166" r="2" fill="#FEF08A"/>
+  </g>
+  <text x="68" y="102" font-size="34" fill="#0F766E">✦</text>
+  <text x="344" y="108" font-size="34" fill="#EA580C">✦</text>
+</svg>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0" />
+  <title>의생활 및 정리 기술 익히기 — 학생용 학습 게임</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/accessibility.css" />
+  <link rel="stylesheet" href="css/game-modules.css" />
+</head>
+<body class="student-app-body">
+  <!-- 휠체어 축소 모드 활성화 시 상단 빈 영역 안내 & 빠른 복원 바 -->
+  <div class="wheelchair-top-banner" role="status" aria-live="polite">
+    <span id="wheelchairBannerText">♿ 휠체어 화면 축소 모드</span>
+    <button type="button" id="btnWheelchairRestore">100% 원래 크기로</button>
+  </div>
+
+  <!-- 휠체어 화면 축소 보정 뷰포트/스테이지 래퍼 (스크롤 없는 1화면 꽉 참 레이아웃) -->
+  <div id="a11yViewport" class="a11y-viewport">
+    <div id="a11yStage" class="a11y-stage">
+      <div class="student-shell">
+        <!-- 통합 상단 바 (직관적·간결하게 1줄로 구성하여 학습 화면 공간 극대화) -->
+        <header class="student-topbar">
+          <div class="topbar-left">
+            <button type="button" id="btnBackHome" class="btn btn-secondary btn-sm topbar-home-btn" style="display:none;">
+              🏠 처음으로
+            </button>
+            <div id="homeBrandGroup" class="topbar-brand">
+              <span class="brand-badge-icon" aria-hidden="true">👕</span>
+              <h1 id="appMainTitle">의생활 및 정리 기술 익히기</h1>
+            </div>
+            <div id="activeDomainTitle" class="topbar-active-domain" style="display:none;"></div>
+          </div>
+
+          <!-- 문항 진행 번호 (활동 중에만 표시) -->
+          <div id="questionDots" class="question-dots" aria-label="문항 진행 표시" style="display:none;"></div>
+
+          <!-- 우측 핵심 빠른 버튼 (학생 이름, 휠체어 축소, 음성, 도우미 설정, 기록, 교사) -->
+          <div class="topbar-right">
+            <div class="topbar-student-pill" title="학생 이름">
+              <span aria-hidden="true">👤</span>
+              <input
+                type="text"
+                id="studentNameInput"
+                class="topbar-name-input"
+                placeholder="이름"
+                maxlength="12"
+                aria-label="학생 이름"
+              />
+              <button type="button" id="btnNameKeyboard" class="topbar-mini-btn" title="한 손가락 글자판으로 이름 입력" aria-label="이름 글자판 열기">⌨️</button>
+            </div>
+
+            <span class="topbar-star-chip" title="오늘 획득한 별">
+              ⭐ <strong id="todayStarCount">0</strong>
+              <span class="sr-only">오늘 활동 <span id="todaySolvedCount">0</span>회, 날짜 <span id="todayDateBadge">-</span></span>
+            </span>
+
+            <!-- 휠체어 화면 크기 빠른 전환 (전자칠판에서 바로 1터치) -->
+            <div class="topbar-scale-group" role="group" aria-label="휠체어 화면 크기">
+              <button type="button" class="scale-chip-btn active" data-a11y-scale="100" aria-pressed="true" title="기본 크기">100%</button>
+              <button type="button" class="scale-chip-btn" data-a11y-scale="80" aria-pressed="false" title="80% 축소">80%</button>
+              <button type="button" class="scale-chip-btn" data-a11y-scale="65" aria-pressed="false" title="65% 휠체어 하단 모드">♿65%</button>
+            </div>
+
+            <button type="button" id="btnToggleTTS" class="topbar-icon-btn active" aria-pressed="true" title="음성 읽어주기 켜기/끄기">🔊 소리</button>
+            <button type="button" id="btnToggleA11yDrawer" class="topbar-icon-btn" aria-expanded="false" aria-controls="a11yDrawerPanel" title="접근성 도우미 설정">⚙️ 도우미</button>
+            <button type="button" id="btnOpenStudentRecords" class="topbar-icon-btn" title="날짜별 내 기록 보기">📅 기록</button>
+            <a href="teacher.html" class="topbar-icon-btn topbar-teacher-link" title="교사용 관리 사이트">👩‍🏫 교사</a>
+          </div>
+        </header>
+
+        <!-- 접이식 도우미 설정 패널 (평소에는 숨겨 화면을 넓게 쓰고, 필요할 때만 1터치로 열기) -->
+        <section id="a11yDrawerPanel" class="a11y-drawer" aria-label="접근성 도우미 상세 설정">
+          <div class="a11y-group">
+            <span class="a11y-label">📍 휠체어 축소 위치:</span>
+            <button type="button" class="a11y-pill-btn active" data-a11y-align="bottom" aria-pressed="true">아래쪽 정렬</button>
+            <button type="button" class="a11y-pill-btn" data-a11y-align="center" aria-pressed="false">가운데 정렬</button>
+          </div>
+          <div class="a11y-group">
+            <button type="button" id="btnToggleTouchGuard" class="a11y-pill-btn active-amber" aria-pressed="true">🛡️ 오조작 방지 켜짐</button>
+            <button type="button" id="btnOpenGlobalKeyboard" class="a11y-pill-btn">⌨️ 한 손가락 글자판 열기</button>
+          </div>
+          <div class="a11y-group">
+            <span class="a11y-label">👦 음성:</span>
+            <select id="ttsVoiceSelect" class="form-control" style="width:auto; min-width:190px; min-height:42px; padding:4px 10px; font-size:0.88rem;" aria-label="한국어 음성 선택">
+              <option value="">👦 자동 (자연스러운 남자아이 추천)</option>
+            </select>
+            <button type="button" id="btnTestVoice" class="btn btn-soft btn-sm" style="min-height:42px;">🔊 들어보기</button>
+          </div>
+          <button type="button" id="btnCloseA11yDrawer" class="btn btn-secondary btn-sm">닫기 ✕</button>
+        </section>
+
+        <!-- 메인 1화면 학습 영역 (스크롤 없이 꽉 채움) -->
+        <main class="student-main">
+          <!-- 1) 6개 학습 영역 홈 화면 (3×2 그리드, 1화면 완성) -->
+          <section id="homeSection" class="home-section" aria-label="6개 학습 영역 선택">
+            <div class="home-banner">
+              <h2>🎯 어떤 활동을 해 볼까요? 그림을 눌러 시작해요!</h2>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="badge badge-blue" id="homeTodaySummary">오늘도 화이팅!</span>
+                <button type="button" id="btnShuffleAllQuestions" class="btn btn-soft btn-sm" style="min-height:38px; padding:4px 12px;">🎲 새 문제 뽑기</button>
+              </div>
+            </div>
+            <div id="domainGrid" class="domain-grid"></div>
+          </section>
+
+          <!-- 2) 활동 진행 화면 (1화면 완성) -->
+          <section id="activitySection" class="activity-section" aria-label="학습 활동 보드">
+            <div id="questionBoard" class="question-board"></div>
+            <div id="domainCompleteWrap" class="domain-complete-wrap" style="display:none;"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- 단계별 힌트 오버레이 모달 (화면 밖으로 밀려 스크롤되지 않도록 중앙에 선명하게 표시) -->
+  <div id="hintModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="단계별 힌트">
+    <div id="hintPanel" class="modal-card hint-modal-card"></div>
+  </div>
+
+  <!-- 칭찬 / 재도전 피드백 오버레이 카드 (스크롤 없이 즉시 확인 & 다음 문제로 1터치) -->
+  <div id="feedbackOverlay" class="feedback-overlay" role="status" aria-live="polite"></div>
+
+  <!-- 학생용 날짜별 기록 요약 모달 -->
+  <div id="studentRecordsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="studentRecordsModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="studentRecordsModalTitle">📅 날짜별 내 학습 기록</h2>
+        <button type="button" id="btnCloseStudentRecords" class="btn btn-secondary btn-sm">닫기 ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="summary-date-row">
+          <label for="studentRecordDateInput" style="font-weight:700;">날짜 선택:</label>
+          <input type="date" id="studentRecordDateInput" class="form-control" style="max-width:210px;" />
+          <button type="button" id="btnStudentRecordToday" class="btn btn-soft btn-sm">오늘</button>
+        </div>
+        <div id="studentDateChips" class="records-date-chips"></div>
+        <div id="studentRecordSummary" style="margin-bottom:12px; font-weight:700; color:#1e3a8a;"></div>
+        <div id="studentRecordList" class="summary-record-list"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btnCloseStudentRecordsBottom" class="btn btn-primary">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모듈 스크립트 (순서 유지) -->
+  <script src="js/data-default.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/accessibility.js"></script>
+  <script src="js/game-engine.js"></script>
+</body>
+</html>

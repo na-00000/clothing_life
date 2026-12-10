@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" rx="24" fill="#F0FDF4"/>
+  <!-- Long ergonomic green shoehorn ONLY -->
+  <path d="M242 42 Q268 42 264 68 L220 202 Q204 268 158 278 Q120 284 128 244 Q142 196 178 166 L220 56 Q226 42 242 42 Z"
+        fill="#22C55E" stroke="#14532D" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Inner curved spoon scoop shading -->
+  <path d="M188 184 Q158 214 148 252 Q168 264 190 236 Z" fill="#86EFAC"/>
+  <!-- Hanging hole at handle -->
+  <circle cx="242" cy="64" r="9" fill="#FFFFFF" stroke="#14532D" stroke-width="3.5"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" rx="24" fill="#F8FAFC"/>
+  <!-- Basket 1: White clothes -->
+  <path d="M40 165 L180 165 L165 270 L55 270 Z" fill="#E2E8F0" stroke="#475569" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M62 165 Q85 110 110 125 Q138 110 158 165 Z" fill="#FFFFFF" stroke="#64748B" stroke-width="4"/>
+  <rect x="52" y="202" width="116" height="36" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="3"/>
+  <text x="110" y="226" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1E293B" text-anchor="middle">흰 빨래</text>
+  <!-- Basket 2: Color clothes -->
+  <path d="M220 165 L360 165 L345 270 L235 270 Z" fill="#FDE68A" stroke="#92400E" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M242 165 Q265 110 290 125 Q318 110 338 165 Z" fill="#EF4444" stroke="#991B1B" stroke-width="4"/>
+  <path d="M275 165 Q300 120 328 165 Z" fill="#2563EB" stroke="#1E3A8A" stroke-width="3.5"/>
+  <rect x="232" y="202" width="116" height="36" rx="10" fill="#FFFFFF" stroke="#92400E" stroke-width="3"/>
+  <text x="290" y="226" font-family="sans-serif" font-size="18" font-weight="bold" fill="#92400E" text-anchor="middle">색깔 빨래</text>
+  <text x="200" y="65" font-family="sans-serif" font-size="22" font-weight="bold" fill="#1E293B" text-anchor="middle">색깔별로 나누어요!</text>
+</svg>

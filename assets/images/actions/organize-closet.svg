@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" rx="24" fill="#F0FDF4"/>
+  <!-- Closet & Drawer cabinet -->
+  <rect x="55" y="35" width="290" height="250" rx="16" fill="#FEF3C7" stroke="#92400E" stroke-width="5"/>
+  <!-- Left hanging section -->
+  <line x1="205" y1="35" x2="205" y2="285" stroke="#92400E" stroke-width="5"/>
+  <line x1="70" y1="70" x2="192" y2="70" stroke="#64748B" stroke-width="6"/>
+  <path d="M90 95 L130 95 L138 190 L82 190 Z" fill="#6366F1" stroke="#312E81" stroke-width="3"/>
+  <path d="M138 95 L178 95 L186 190 L130 190 Z" fill="#10B981" stroke="#065F46" stroke-width="3"/>
+  <text x="130" y="255" font-family="sans-serif" font-size="16" font-weight="bold" fill="#78350F" text-anchor="middle">외투 · 교복</text>
+  <!-- Right shelves/drawers -->
+  <rect x="220" y="55" width="110" height="62" rx="8" fill="#FDE68A" stroke="#92400E" stroke-width="3.5"/>
+  <rect x="235" y="72" width="80" height="28" rx="6" fill="#3B82F6"/>
+  <rect x="220" y="130" width="110" height="62" rx="8" fill="#FDE68A" stroke="#92400E" stroke-width="3.5"/>
+  <rect x="235" y="147" width="80" height="28" rx="6" fill="#F59E0B"/>
+  <rect x="220" y="205" width="110" height="62" rx="8" fill="#FDE68A" stroke="#92400E" stroke-width="3.5"/>
+  <circle cx="275" cy="236" r="7" fill="#92400E"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" rx="24" fill="#E0F2FE"/>
+  <!-- Ergonomic blue liquid laundry detergent bottle ONLY -->
+  <rect x="122" y="92" width="142" height="196" rx="28" fill="#2563EB" stroke="#1E3A8A" stroke-width="5"/>
+  <!-- Handle cutout -->
+  <path d="M264 128 Q304 128 304 184 Q304 236 264 236" fill="none" stroke="#1E3A8A" stroke-width="16" stroke-linecap="round"/>
+  <path d="M264 128 Q298 128 298 184 Q298 236 264 236" fill="none" stroke="#3B82F6" stroke-width="8" stroke-linecap="round"/>
+  <!-- Measuring cap -->
+  <rect x="158" y="42" width="70" height="52" rx="12" fill="#FACC15" stroke="#92400E" stroke-width="4.5"/>
+  <line x1="168" y1="68" x2="218" y2="68" stroke="#92400E" stroke-width="3"/>
+  <!-- Bubbles & Label -->
+  <rect x="144" y="148" width="98" height="86" rx="14" fill="#FFFFFF"/>
+  <circle cx="176" cy="176" r="12" fill="#38BDF8"/>
+  <circle cx="206" cy="186" r="16" fill="#60A5FA"/>
+  <circle cx="192" cy="212" r="9" fill="#BAE6FD"/>
+  <!-- Sparkle bubbles around bottle -->
+  <circle cx="88" cy="118" r="14" fill="#FFFFFF" stroke="#38BDF8" stroke-width="4"/>
+  <circle cx="72" cy="154" r="9" fill="#FFFFFF" stroke="#38BDF8" stroke-width="3"/>
+</svg>

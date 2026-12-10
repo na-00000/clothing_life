@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" width="440" height="340">
+  <rect width="440" height="340" rx="26" fill="#F0FDF4"/>
+  <rect x="20" y="16" width="204" height="38" rx="19" fill="#15803D"/>
+  <text x="122" y="41" font-family="sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF" text-anchor="middle">4단계: 양쪽 당기기</text>
+  <rect x="116" y="88" width="208" height="198" rx="54" fill="#DCFCE7" stroke="#14532D" stroke-width="5"/>
+  <!-- Symmetrical Bow -->
+  <path d="M210 184 C122 132 112 208 174 218 C202 222 210 198 214 190" fill="none" stroke="#DC2626" stroke-width="16" stroke-linecap="round"/>
+  <path d="M230 184 C318 132 328 208 266 218 C238 222 230 198 226 190" fill="none" stroke="#D97706" stroke-width="16" stroke-linecap="round"/>
+  <path d="M212 194 L178 264" stroke="#DC2626" stroke-width="12" stroke-linecap="round"/>
+  <path d="M228 194 L262 264" stroke="#D97706" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="220" cy="186" r="20" fill="#FBBF24" stroke="#92400E" stroke-width="4.5"/>
+  <!-- Pull outward arrows -->
+  <line x1="116" y1="176" x2="58" y2="176" stroke="#16A34A" stroke-width="9" stroke-linecap="round"/>
+  <polygon points="40,176 68,160 68,192" fill="#16A34A"/>
+  <line x1="324" y1="176" x2="382" y2="176" stroke="#16A34A" stroke-width="9" stroke-linecap="round"/>
+  <polygon points="400,176 372,160 372,192" fill="#16A34A"/>
+  <text x="220" y="320" font-family="sans-serif" font-size="17" font-weight="bold" fill="#14532D" text-anchor="middle">양쪽 리본 고리를 잡아당겨 단단히 완성해요!</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" rx="24" fill="#FFFBEB"/>
+  <!-- Sneaker side profile -->
+  <path d="M75 185 L125 140 L185 140 L235 178 L320 190 Q345 198 340 225 L70 225 Q62 205 75 185 Z"
+        fill="#2563EB" stroke="#1E3A8A" stroke-width="5" stroke-linejoin="round"/>
+  <!-- White rubber sole -->
+  <rect x="65" y="222" width="280" height="24" rx="10" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="4.5"/>
+  <!-- Heel tab highlighted -->
+  <path d="M125 140 Q105 110 92 145" fill="none" stroke="#F59E0B" stroke-width="8" stroke-linecap="round"/>
+  <!-- Shoehorn / finger protecting heel -->
+  <path d="M98 78 Q106 132 102 182" fill="none" stroke="#16A34A" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="102" cy="148" r="34" fill="none" stroke="#16A34A" stroke-width="4.5" stroke-dasharray="8 5"/>
+  <rect x="68" y="266" width="264" height="36" rx="18" fill="#16A34A"/>
+  <text x="200" y="290" font-family="sans-serif" font-size="17" font-weight="bold" fill="#FFFFFF" text-anchor="middle">뒤축을 손·구둣주걱으로 받쳐요!</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" rx="24" fill="#EFF6FF"/>
+  <!-- Bright blue knee-length shorts ONLY -->
+  <path d="M110 64 L290 64 L322 252 L222 252 L200 176 L178 252 L78 252 Z"
+        fill="#2563EB" stroke="#1E3A8A" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Elastic waistband + drawstring bow -->
+  <rect x="110" y="64" width="180" height="28" rx="6" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="4"/>
+  <path d="M192 78 Q174 106 168 122 M208 78 Q226 106 232 122" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="200" cy="78" r="6" fill="#FFFFFF"/>
+  <!-- Side pockets -->
+  <path d="M114 114 Q142 124 146 154" fill="none" stroke="#93C5FD" stroke-width="4" stroke-linecap="round"/>
+  <path d="M286 114 Q258 124 254 154" fill="none" stroke="#93C5FD" stroke-width="4" stroke-linecap="round"/>
+</svg>

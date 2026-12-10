@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" width="440" height="340">
+  <rect width="440" height="340" rx="26" fill="#E0F2FE"/>
+  <!-- Front-load washer running with glowing green START button pressed -->
+  <rect x="106" y="34" width="228" height="276" rx="20" fill="#FFFFFF" stroke="#334155" stroke-width="5"/>
+  <line x1="106" y1="104" x2="334" y2="104" stroke="#334155" stroke-width="4"/>
+  <!-- LED display showing active cycle -->
+  <rect x="126" y="50" width="110" height="38" rx="8" fill="#0F172A"/>
+  <text x="181" y="75" font-family="sans-serif" font-size="16" font-weight="700" fill="#4ADE80" text-anchor="middle">표준 42분</text>
+  <!-- Highlighted Green Start Button -->
+  <circle cx="290" cy="69" r="28" fill="rgba(34,197,94,0.28)" stroke="#EA580C" stroke-width="4" stroke-dasharray="7 4"/>
+  <circle cx="290" cy="69" r="19" fill="#22C55E" stroke="#14532D" stroke-width="4"/>
+  <polygon points="285,60 300,69 285,78" fill="#FFFFFF"/>
+  <!-- Closed Drum full of water & swirling bubbles -->
+  <circle cx="220" cy="208" r="72" fill="#CBD5E1" stroke="#334155" stroke-width="5"/>
+  <circle cx="220" cy="208" r="54" fill="#38BDF8" stroke="#0284C7" stroke-width="4"/>
+  <path d="M168 214 Q194 196 220 214 Q246 232 272 214 L272 256 L168 256 Z" fill="#0284C7" opacity="0.55"/>
+  <circle cx="196" cy="190" r="10" fill="#FFFFFF"/>
+  <circle cx="236" cy="184" r="8" fill="#FFFFFF"/>
+  <circle cx="246" cy="212" r="11" fill="#FFFFFF" opacity="0.9"/>
+  <circle cx="204" cy="228" r="7" fill="#FFFFFF" opacity="0.9"/>
+  <!-- Finger tapping START button -->
+  <path d="M366 96 L316 74" stroke="#EA580C" stroke-width="8" stroke-linecap="round"/>
+  <polygon points="304,68 326,64 318,86" fill="#EA580C"/>
+</svg>

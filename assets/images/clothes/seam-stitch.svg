@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" rx="24" fill="#EFF6FF"/>
+  <!-- Two joined fabric pieces with prominent seam & zigzag overlock stitching -->
+  <rect x="44" y="48" width="152" height="224" rx="14" fill="#93C5FD" stroke="#1E3A8A" stroke-width="4.5"/>
+  <rect x="204" y="48" width="152" height="224" rx="14" fill="#60A5FA" stroke="#1E3A8A" stroke-width="4.5"/>
+  <!-- Thick red stitch dashes & overlock loops down the center seam -->
+  <line x1="196" y1="54" x2="196" y2="266" stroke="#DC2626" stroke-width="6" stroke-dasharray="14 9"/>
+  <path d="M174 66 L224 78 L174 96 L224 114 L174 132 L224 150 L174 168 L224 186 L174 204 L224 222 L174 240 L224 256"
+        fill="none" stroke="#1E3A8A" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Needle & red thread -->
+  <line x1="258" y1="84" x2="342" y2="42" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
+  <path d="M338 44 Q366 96 314 146 Q276 184 328 232" fill="none" stroke="#DC2626" stroke-width="5" stroke-linecap="round"/>
+</svg>
