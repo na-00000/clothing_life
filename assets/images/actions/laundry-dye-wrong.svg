@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" width="440" height="340">
+  <rect width="440" height="340" rx="26" fill="#FEF2F2"/>
+  <!-- Red sock/shirt bleeding dye onto a white T-shirt -->
+  <path d="M126 76 L160 64 Q196 88 232 64 L266 76 L326 124 L296 170 L262 148 L262 284 L130 284 L130 148 L96 170 L66 124 Z" fill="#FFFFFF" stroke="#334155" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Pinkish-red dye blotches bleeding across the white shirt -->
+  <path d="M130 192 Q188 168 232 204 Q256 224 262 284 L130 284 Z" fill="#F43F5E" opacity="0.58"/>
+  <circle cx="220" cy="156" r="24" fill="#FB7185" opacity="0.65"/>
+  <!-- Bright red garment next to it dripping red dye -->
+  <path d="M294 140 L352 140 L374 176 L354 202 L344 192 L344 268 L302 268 L302 192 L292 202 L272 176 Z" fill="#DC2626" stroke="#7F1D1D" stroke-width="4"/>
+  <path d="M286 196 Q260 206 244 196" fill="none" stroke="#DC2626" stroke-width="6" stroke-dasharray="6 4"/>
+</svg>

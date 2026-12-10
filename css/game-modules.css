@@ -548,27 +548,31 @@ body.student-app-body {
   overflow: hidden;
 }
 
-/* ---- 유형 1: 대형 그림 선택 (Choice - 1화면 맞춤) ---- */
+/* ---- 유형 1: 대형 그림 선택 (Choice - 1화면 맞춤, 하단 글자 절대 안 잘림) ---- */
 .choice-grid {
-  flex: 1;
+  flex: 1 1 0;
   min-height: 0;
+  height: 100%;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-rows: minmax(0, 1fr);
   gap: clamp(12px, 1.6vw, 20px);
   align-items: stretch;
 }
 
 .choice-card {
   position: relative;
+  height: 100%;
+  max-height: 100%;
   background: #ffffff;
   border: 3px solid #cbd5e1;
   border-radius: 20px;
-  padding: clamp(12px, 1.5vh, 18px);
+  padding: clamp(10px, 1.4vh, 16px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: clamp(8px, 1.2vh, 14px);
+  justify-content: space-between;
+  gap: clamp(6px, 1vh, 12px);
   min-height: 0;
   text-align: center;
   transition: all 0.14s ease;
@@ -791,6 +795,7 @@ body.student-app-body {
   min-height: 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-rows: minmax(0, 1fr);
   gap: clamp(10px, 1.4vw, 18px);
   align-items: stretch;
 }

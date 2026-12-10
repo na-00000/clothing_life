@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" width="440" height="340">
+  <rect width="440" height="340" rx="26" fill="#ECFEFF"/>
+  <!-- Cool refreshing wind swirls -->
+  <path d="M44 114 Q112 88 154 114 Q178 128 164 146 Q150 160 134 146" fill="none" stroke="#06B6D4" stroke-width="9" stroke-linecap="round"/>
+  <path d="M56 178 Q124 160 164 184" fill="none" stroke="#38BDF8" stroke-width="8" stroke-linecap="round"/>
+  <path d="M292 98 Q352 76 392 104" fill="none" stroke="#06B6D4" stroke-width="8" stroke-linecap="round"/>
+  <!-- Happy refreshed face -->
+  <circle cx="242" cy="176" r="76" fill="#FEF3C7" stroke="#B45309" stroke-width="4.5"/>
+  <path d="M206 164 Q218 148 230 164" fill="none" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+  <path d="M254 164 Q266 148 278 164" fill="none" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+  <path d="M214 196 Q242 222 270 196" fill="none" stroke="#15803D" stroke-width="6" stroke-linecap="round"/>
+</svg>

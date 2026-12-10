@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" width="440" height="340">
+  <rect width="440" height="340" rx="26" fill="#FEF2F2"/>
+  <!-- Stairs/hallway floor -->
+  <rect x="0" y="252" width="440" height="88" fill="#E2E8F0"/>
+  <!-- Front sneaker with LONG UNTIED LACES trailing behind on the floor -->
+  <g transform="translate(184,142) rotate(-14)">
+    <path d="M16 68 L64 26 L128 32 L176 68 L224 78 Q238 86 232 106 L12 106 Z" fill="#2563EB" stroke="#1E3A8A" stroke-width="4.5" stroke-linejoin="round"/>
+    <rect x="8" y="104" width="228" height="20" rx="8" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="4"/>
+  </g>
+  <!-- Long loose trailing red & yellow shoelaces getting STEPPED ON -->
+  <path d="M274 186 Q216 254 134 264 Q94 268 78 256" fill="none" stroke="#DC2626" stroke-width="9" stroke-linecap="round"/>
+  <path d="M284 196 Q226 270 156 274" fill="none" stroke="#F59E0B" stroke-width="9" stroke-linecap="round"/>
+  <!-- Back shoe stepping right on top of the trailing lace! -->
+  <g transform="translate(28,162) rotate(12)">
+    <path d="M16 62 L62 24 L118 30 L160 62 L198 72 Q210 80 204 98 L12 98 Z" fill="#38BDF8" stroke="#0369A1" stroke-width="4.5" stroke-linejoin="round"/>
+    <rect x="8" y="96" width="198" height="18" rx="8" fill="#FFFFFF" stroke="#0369A1" stroke-width="4"/>
+  </g>
+  <!-- Danger exclamation & trip impact sparks -->
+  <circle cx="176" cy="264" r="32" fill="none" stroke="#DC2626" stroke-width="5" stroke-dasharray="7 5"/>
+  <circle cx="220" cy="64" r="32" fill="#DC2626"/>
+  <text x="220" y="78" font-family="sans-serif" font-size="38" font-weight="700" fill="#FFFFFF" text-anchor="middle">!</text>
+</svg>

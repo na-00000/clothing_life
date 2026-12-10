@@ -1,7 +1,7 @@
 /* ==========================================================================
    js/game-engine.js
-   6개 학습 영역 게임 진행, 단계별 힌트 순차/선택 표시, 탭·드래그 양방향 조작,
-   한 손가락 글자판 연동, 시각·음성 칭찬 피드백, 날짜별 기록 누적 저장
+   6개 학습 영역 게임 진행, 힌트 표시, 탭·드래그 양방향 조작,
+   한 손가락 글자판 연동, 시각·음성 칭찬 피드백
    ========================================================================== */
 
 (function (global) {
@@ -41,7 +41,6 @@
       this.gameData = Storage.loadGameData();
       this.drawFreshQuestionsForAllDomains();
       A11y.init();
-      this.initStudentBar();
       this.bindGlobalEvents();
       this.refreshTodayStats();
       this.renderHomeGrid();
@@ -130,28 +129,6 @@
       return Array.isArray(domain.questions) ? domain.questions : [];
     },
 
-    initStudentBar() {
-      const nameInput = document.getElementById('studentNameInput');
-      if (nameInput) {
-        nameInput.value = Storage.loadStudentName();
-        nameInput.addEventListener('input', () => {
-          Storage.saveStudentName(nameInput.value);
-        });
-      }
-
-      const btnNameKb = document.getElementById('btnNameKeyboard');
-      if (btnNameKb && nameInput) {
-        btnNameKb.addEventListener('click', () => {
-          A11y.openKeyboard(nameInput, ['민수', '지민', '서연', '준호', '하은'], '학생 이름 입력 (한 손가락 글자판)');
-        });
-      }
-
-      const todayBadge = document.getElementById('todayDateBadge');
-      if (todayBadge) {
-        todayBadge.textContent = Storage.getTodayDateStr();
-      }
-    },
-
     bindGlobalEvents() {
       const btnBackHome = document.getElementById('btnBackHome');
       if (btnBackHome) {
@@ -169,33 +146,6 @@
           this.renderHomeGrid();
           A11y.showToast('🎲 6개 영역에 새로운 문제를 랜덤으로 뽑았어요!');
           A11y.speak('새로운 문제를 뽑았습니다.');
-        });
-      }
-
-      // Student Daily Records Modal
-      const openModalBtn = document.getElementById('btnOpenStudentRecords');
-      const closeModalBtn = document.getElementById('btnCloseStudentRecords');
-      const closeModalBottom = document.getElementById('btnCloseStudentRecordsBottom');
-      const dateInput = document.getElementById('studentRecordDateInput');
-      const todayBtn = document.getElementById('btnStudentRecordToday');
-
-      if (openModalBtn) {
-        openModalBtn.addEventListener('click', () => this.openStudentRecordsModal());
-      }
-      if (closeModalBtn) {
-        closeModalBtn.addEventListener('click', () => this.closeStudentRecordsModal());
-      }
-      if (closeModalBottom) {
-        closeModalBottom.addEventListener('click', () => this.closeStudentRecordsModal());
-      }
-      if (dateInput) {
-        dateInput.addEventListener('change', () => this.renderStudentRecordsForDate(dateInput.value));
-      }
-      if (todayBtn && dateInput) {
-        todayBtn.addEventListener('click', () => {
-          const today = Storage.getTodayDateStr();
-          dateInput.value = today;
-          this.renderStudentRecordsForDate(today);
         });
       }
 
@@ -221,38 +171,17 @@
           } else {
             this.loadQuestion(0);
           }
-        } else if (e.key === Storage.KEYS.RECORDS) {
-          this.refreshTodayStats();
         }
       });
-    },
-
-    getStudentName() {
-      const input = document.getElementById('studentNameInput');
-      const name = input ? input.value.trim() : Storage.loadStudentName();
-      return name || '학생';
     },
 
     refreshTodayStats() {
-      const today = Storage.getTodayDateStr();
-      const records = Storage.getRecordsByDate(today);
-      const solvedCount = records.length;
-      const starCount = records.filter((r) => r.isCorrect === true).length;
-
-      // Sync completedQuestionIds from today's correct answers
-      records.forEach((r) => {
-        if (r.isCorrect === true && r.questionId) {
-          this.completedQuestionIds.add(r.questionId);
-        }
-      });
-
-      const solvedEl = document.getElementById('todaySolvedCount');
+      const starCount = this.completedQuestionIds.size;
       const starEl = document.getElementById('todayStarCount');
       const summaryEl = document.getElementById('homeTodaySummary');
-      if (solvedEl) solvedEl.textContent = String(solvedCount);
       if (starEl) starEl.textContent = String(starCount);
       if (summaryEl) {
-        summaryEl.textContent = `📆 ${today} · 오늘 ${solvedCount}회 연습 · 별 ${starCount}개`;
+        summaryEl.textContent = starCount > 0 ? `⭐ 모은 별 ${starCount}개 · 참 잘하고 있어요!` : '⭐ 6개 영역 · 그림을 눌러 시작해요!';
       }
     },
 
@@ -539,7 +468,7 @@
         `  <div class="question-tools">` +
         `    <button type="button" id="btnReadQuestion" class="btn btn-soft">🔊 문제 듣기</button>` +
         (hasHints
-          ? `<button type="button" id="btnToggleHints" class="btn btn-warning">💡 힌트 보기 (${q.hints.length}단계)</button>`
+          ? `<button type="button" id="btnToggleHints" class="btn btn-warning">💡 힌트 보기</button>`
           : '') +
         `  </div>` +
         `</div>` +
@@ -2421,7 +2350,8 @@
 
       this.renderHintPanel();
       const cur = hints[safeIdx];
-      A11y.speak(`${cur.title}. ${cur.text}`);
+      const cleanTitle = String(cur.title || '힌트').replace(/^\s*\d+\s*단계\s*[:\-]?\s*/, '').trim();
+      A11y.speak(`${cleanTitle}. ${cur.text}`);
     },
 
     renderHintPanel() {
@@ -2441,62 +2371,80 @@
 
       const idx = Math.max(0, Math.min(this.qState.currentHintIdx, hints.length - 1));
       const hint = hints[idx];
+      const hasMulti = hints.length > 1;
+      const cleanHintTitle = String(hint.title || '힌트').replace(/^\s*\d+\s*단계\s*[:\-]?\s*/, '').trim() || '힌트';
 
       backdrop.classList.add('open');
       panel.innerHTML =
         `<div class="hint-modal-header">` +
-        `  <div class="hint-panel-title">💡 단계별 힌트 (${idx + 1} / ${hints.length}단계)</div>` +
+        `  <div class="hint-panel-title">💡 힌트${hasMulti ? ` (${idx + 1} / ${hints.length})` : ''}</div>` +
         `  <div style="display:flex; gap:8px;">` +
         `    <button type="button" id="btnSpeakHint" class="btn btn-soft btn-sm">🔊 듣기</button>` +
         `    <button type="button" id="btnCloseHint" class="btn btn-secondary btn-sm">닫기 ✕</button>` +
         `  </div>` +
         `</div>` +
         `<div class="hint-modal-body">` +
-        `  <div id="hintStepTabs" class="hint-step-tabs"></div>` +
+        (hasMulti ? `  <div id="hintStepTabs" class="hint-step-tabs"></div>` : '') +
         `  <div class="hint-content-card">` +
-        `    <div>${Storage.renderSafeImage(hint.image || 'assets/images/ui/hint-bulb.svg', hint.title || `${idx + 1}단계 힌트`, 'hint-img-wrap')}</div>` +
+        `    <div>${Storage.renderSafeImage(hint.image || 'assets/images/ui/hint-bulb.svg', cleanHintTitle, 'hint-img-wrap')}</div>` +
         `    <div class="hint-text-box">` +
-        `      <h4>${Storage.escapeHtml(hint.title || `${idx + 1}단계 힌트`)}</h4>` +
+        `      <h4>${Storage.escapeHtml(cleanHintTitle)}</h4>` +
         `      <p>${Storage.escapeHtml(hint.text || '')}</p>` +
         `    </div>` +
         `  </div>` +
         `</div>` +
-        `<div class="hint-nav-row">` +
-        `  <button type="button" id="btnPrevHint" class="btn btn-secondary btn-sm" ${idx === 0 ? 'disabled' : ''}>◀ 이전 단계</button>` +
-        `  <span style="font-weight:700; color:#92400e;">그림을 보고 다시 도전해 보세요!</span>` +
-        `  <button type="button" id="btnNextHint" class="btn btn-warning btn-sm" ${idx >= hints.length - 1 ? 'disabled' : ''}>다음 힌트 ▶</button>` +
-        `</div>`;
+        (hasMulti
+          ? `<div class="hint-nav-row">` +
+            `  <button type="button" id="btnPrevHint" class="btn btn-secondary btn-sm" ${idx === 0 ? 'disabled' : ''}>◀ 이전 힌트</button>` +
+            `  <span style="font-weight:700; color:#92400e;">그림을 보고 다시 도전해 보세요!</span>` +
+            `  <button type="button" id="btnNextHint" class="btn btn-warning btn-sm" ${idx >= hints.length - 1 ? 'disabled' : ''}>다음 힌트 ▶</button>` +
+            `</div>`
+          : `<div class="hint-nav-row" style="justify-content:space-between;">` +
+            `  <span style="font-weight:700; color:#92400e;">그림을 보고 다시 도전해 보세요!</span>` +
+            `  <button type="button" id="btnConfirmHint" class="btn btn-warning btn-sm">확인</button>` +
+            `</div>`);
 
       const tabsEl = document.getElementById('hintStepTabs');
-      hints.forEach((h, i) => {
-        const tab = document.createElement('button');
-        tab.type = 'button';
-        tab.className = `hint-step-tab ${i === idx ? 'active' : ''}`;
-        tab.textContent = `${i + 1}단계`;
-        tab.addEventListener('click', () => {
-          if (!A11y.isTouchAllowed('hint-tab', 200)) return;
-          this.openHintStep(i);
+      if (tabsEl) {
+        hints.forEach((h, i) => {
+          const tab = document.createElement('button');
+          tab.type = 'button';
+          tab.className = `hint-step-tab ${i === idx ? 'active' : ''}`;
+          tab.textContent = `힌트 ${i + 1}`;
+          tab.addEventListener('click', () => {
+            if (!A11y.isTouchAllowed('hint-tab', 200)) return;
+            this.openHintStep(i);
+          });
+          tabsEl.appendChild(tab);
         });
-        tabsEl.appendChild(tab);
-      });
+      }
 
       document.getElementById('btnSpeakHint').addEventListener('click', () => {
-        A11y.speak(`${hint.title}. ${hint.text}`);
+        A11y.speak(`${cleanHintTitle}. ${hint.text}`);
       });
-      document.getElementById('btnCloseHint').addEventListener('click', () => {
+      const closeFn = () => {
         A11y.stopSpeaking();
         this.qState.hintOpen = false;
         this.renderHintPanel();
-      });
-      document.getElementById('btnPrevHint').addEventListener('click', () => {
-        if (idx > 0) this.openHintStep(idx - 1);
-      });
-      document.getElementById('btnNextHint').addEventListener('click', () => {
-        if (idx < hints.length - 1) this.openHintStep(idx + 1);
-      });
+      };
+      document.getElementById('btnCloseHint').addEventListener('click', closeFn);
+      const confirmBtn = document.getElementById('btnConfirmHint');
+      if (confirmBtn) confirmBtn.addEventListener('click', closeFn);
+      const prevBtn = document.getElementById('btnPrevHint');
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          if (idx > 0) this.openHintStep(idx - 1);
+        });
+      }
+      const nextBtn = document.getElementById('btnNextHint');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          if (idx < hints.length - 1) this.openHintStep(idx + 1);
+        });
+      }
     },
 
-    /* ==================== 정답·오답 플로팅 피드백 및 날짜별 기록 저장 ==================== */
+    /* ==================== 정답·오답 플로팅 피드백 ==================== */
     handleAnswerResult(q, isCorrect, answerText) {
       const domain = this.getActiveDomain();
       if (!domain) return;
@@ -2507,22 +2455,6 @@
         this.qState.solved = true;
         this.completedQuestionIds.add(q.id);
       }
-
-      // Save daily record (cumulative append)
-      Storage.addRecord({
-        date: Storage.getTodayDateStr(),
-        studentName: this.getStudentName(),
-        domainId: domain.id,
-        domainTitle: domain.title,
-        questionId: q.id,
-        questionTitle: q.title,
-        activityType: q.type,
-        answer: answerText,
-        isCorrect: isCorrect,
-        usedHint: this.qState.usedHint,
-        hintStepReached: this.qState.hintStepReached,
-        memo: ''
-      });
 
       this.refreshTodayStats();
       this.renderActivityTopbar();
@@ -2569,7 +2501,7 @@
           `</div>` +
           `<div class="feedback-actions">` +
           (hints.length > 0
-            ? `<button type="button" id="btnShowAutoHint" class="btn btn-warning">💡 ${suggestedStep + 1}단계 힌트</button>`
+            ? `<button type="button" id="btnShowAutoHint" class="btn btn-warning">💡 힌트 보기</button>`
             : '') +
           `  <button type="button" id="btnDismissRetry" class="btn btn-secondary btn-sm">다시 하기</button>` +
           `</div>`;
@@ -2590,7 +2522,7 @@
       }
     },
 
-    /* ==================== 영역 완료 & 학습 소감 메모 (1화면 완성) ==================== */
+    /* ==================== 영역 완료 화면 (1화면 완성) ==================== */
     showDomainComplete() {
       const domain = this.getActiveDomain();
       if (!domain) return;
@@ -2606,57 +2538,14 @@
         Storage.renderSafeImage('assets/images/ui/mascot-cheer.svg', '완료 트로피', '') +
         `    <div style="text-align:left;">` +
         `      <h3>🏆 "${Storage.escapeHtml(domain.title)}" 완료!</h3>` +
-        `      <p style="margin:4px 0 0; font-weight:700; color:#334155;">오늘 연습한 내용이 날짜별 기록에 저장되었어요.</p>` +
+        `      <p style="margin:4px 0 0; font-weight:700; color:#334155;">스스로 끝까지 멋지게 해냈어요! 정말 대단해요 👏</p>` +
         `    </div>` +
         `  </div>` +
-        `  <div class="memo-box">` +
-        `    <label for="reflectionMemoInput">✍️ 오늘의 한마디 남기기 (선택)</label>` +
-        `    <textarea id="reflectionMemoInput" class="memo-textarea" placeholder="예: 신발끈 묶기가 재미있었어요!"></textarea>` +
-        `    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">` +
-        `      <button type="button" id="btnMemoKeyboard" class="btn btn-soft btn-sm">⌨️ 한 손가락 글자판</button>` +
-        `      <button type="button" id="btnSaveReflectionMemo" class="btn btn-success btn-sm">💾 한마디 저장</button>` +
-        `    </div>` +
-        `  </div>` +
-        `  <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:12px;">` +
+        `  <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:16px;">` +
         `    <button type="button" id="btnReplayDomain" class="btn btn-secondary">🎲 새 문제로 다시 하기</button>` +
         `    <button type="button" id="btnFinishGoHome" class="btn btn-primary btn-lg">🏠 다른 활동 고르기</button>` +
         `  </div>` +
         `</div>`;
-
-      const memoInput = document.getElementById('reflectionMemoInput');
-      document.getElementById('btnMemoKeyboard').addEventListener('click', () => {
-        A11y.openKeyboard(
-          memoInput,
-          ['재미있어요', '잘했어요', '스스로 해 볼게요', '힌트가 도움됐어요', '조금 어려워요', '다시 연습할게요'],
-          '오늘의 학습 한마디 입력'
-        );
-      });
-
-      document.getElementById('btnSaveReflectionMemo').addEventListener('click', () => {
-        const text = memoInput.value.trim();
-        if (!text) {
-          A11y.showToast('저장할 한마디를 입력해 주세요!');
-          return;
-        }
-        Storage.addRecord({
-          date: Storage.getTodayDateStr(),
-          studentName: this.getStudentName(),
-          domainId: domain.id,
-          domainTitle: domain.title,
-          questionId: `${domain.id}-memo`,
-          questionTitle: '영역 완료 후 학생 한마디 메모',
-          activityType: 'memo',
-          answer: text,
-          isCorrect: null,
-          usedHint: false,
-          hintStepReached: 0,
-          memo: text
-        });
-        this.refreshTodayStats();
-        A11y.closeKeyboard(false);
-        A11y.showToast('오늘의 학습 한마디가 날짜별 기록에 저장되었어요! 👍');
-        memoInput.value = '';
-      });
 
       document.getElementById('btnReplayDomain').addEventListener('click', () => {
         const lastMap = this.loadLastDrawnMap();
@@ -2670,95 +2559,6 @@
       });
 
       A11y.speak(`축하해요! ${domain.title} 활동을 모두 마쳤어요!`);
-    },
-
-    /* ==================== 학생용 날짜별 기록 요약 모달 ==================== */
-    openStudentRecordsModal() {
-      A11y.stopSpeaking();
-      const modal = document.getElementById('studentRecordsModal');
-      const dateInput = document.getElementById('studentRecordDateInput');
-      const today = Storage.getTodayDateStr();
-      if (dateInput) {
-        dateInput.value = dateInput.value || today;
-      }
-      this.renderStudentDateChips();
-      this.renderStudentRecordsForDate(dateInput ? dateInput.value : today);
-      if (modal) modal.classList.add('open');
-    },
-
-    closeStudentRecordsModal() {
-      const modal = document.getElementById('studentRecordsModal');
-      if (modal) modal.classList.remove('open');
-    },
-
-    renderStudentDateChips() {
-      const chipsWrap = document.getElementById('studentDateChips');
-      const dateInput = document.getElementById('studentRecordDateInput');
-      if (!chipsWrap) return;
-
-      const dates = Storage.getAvailableDates();
-      const selected = dateInput ? dateInput.value : Storage.getTodayDateStr();
-      chipsWrap.innerHTML = '';
-
-      if (dates.length === 0) {
-        chipsWrap.innerHTML = '<span style="font-size:0.9rem; color:#64748b;">아직 저장된 날짜 기록이 없어요.</span>';
-        return;
-      }
-
-      dates.forEach((d) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `date-chip-btn ${d === selected ? 'active' : ''}`;
-        btn.textContent = d;
-        btn.addEventListener('click', () => {
-          if (dateInput) dateInput.value = d;
-          this.renderStudentDateChips();
-          this.renderStudentRecordsForDate(d);
-        });
-        chipsWrap.appendChild(btn);
-      });
-    },
-
-    renderStudentRecordsForDate(dateStr) {
-      const summaryEl = document.getElementById('studentRecordSummary');
-      const listEl = document.getElementById('studentRecordList');
-      if (!listEl) return;
-
-      const records = Storage.getRecordsByDate(dateStr);
-      const correctCount = records.filter((r) => r.isCorrect === true).length;
-
-      if (summaryEl) {
-        summaryEl.textContent = `${dateStr} 기록: 총 ${records.length}건 (정답 ${correctCount}건)`;
-      }
-
-      if (records.length === 0) {
-        listEl.innerHTML = '<div class="empty-state">선택한 날짜에 입력한 기록이 없어요.</div>';
-        return;
-      }
-
-      listEl.innerHTML = records
-        .map((r) => {
-          const badge =
-            r.isCorrect === true
-              ? '<span class="badge badge-green">⭐ 정답</span>'
-              : r.isCorrect === false
-              ? '<span class="badge badge-amber">🔁 재도전</span>'
-              : '<span class="badge badge-purple">✍️ 한마디</span>';
-          const hintBadge = r.usedHint
-            ? `<span class="badge badge-amber">💡 힌트 ${r.hintStepReached || 1}단계</span>`
-            : '';
-          return (
-            `<div class="summary-record-item">` +
-            `  <div class="summary-record-head">` +
-            `    <div><strong>[${Storage.escapeHtml(r.timeStr)}]</strong> ${Storage.escapeHtml(r.domainTitle)}</div>` +
-            `    <div style="display:flex; gap:6px;">${badge}${hintBadge}</div>` +
-            `  </div>` +
-            `  <div style="font-size:0.94rem; color:#334155; margin-bottom:4px;">문항: ${Storage.escapeHtml(r.questionTitle)}</div>` +
-            `  <div style="font-size:0.95rem; font-weight:700; color:#1e3a8a;">입력/선택: ${Storage.escapeHtml(r.answer)}</div>` +
-            `</div>`
-          );
-        })
-        .join('');
     }
   };
 

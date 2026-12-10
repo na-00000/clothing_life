@@ -38,24 +38,10 @@
           <!-- 문항 진행 번호 (활동 중에만 표시) -->
           <div id="questionDots" class="question-dots" aria-label="문항 진행 표시" style="display:none;"></div>
 
-          <!-- 우측 핵심 빠른 버튼 (학생 이름, 휠체어 축소, 음성, 도우미 설정, 기록, 교사) -->
+          <!-- 우측 핵심 빠른 버튼 (별, 휠체어 축소, 음성, 도우미 설정, 교사) -->
           <div class="topbar-right">
-            <div class="topbar-student-pill" title="학생 이름">
-              <span aria-hidden="true">👤</span>
-              <input
-                type="text"
-                id="studentNameInput"
-                class="topbar-name-input"
-                placeholder="이름"
-                maxlength="12"
-                aria-label="학생 이름"
-              />
-              <button type="button" id="btnNameKeyboard" class="topbar-mini-btn" title="한 손가락 글자판으로 이름 입력" aria-label="이름 글자판 열기">⌨️</button>
-            </div>
-
-            <span class="topbar-star-chip" title="오늘 획득한 별">
+            <span class="topbar-star-chip" title="획득한 별">
               ⭐ <strong id="todayStarCount">0</strong>
-              <span class="sr-only">오늘 활동 <span id="todaySolvedCount">0</span>회, 날짜 <span id="todayDateBadge">-</span></span>
             </span>
 
             <!-- 휠체어 화면 크기 빠른 전환 (전자칠판에서 바로 1터치) -->
@@ -67,7 +53,6 @@
 
             <button type="button" id="btnToggleTTS" class="topbar-icon-btn active" aria-pressed="true" title="음성 읽어주기 켜기/끄기">🔊 소리</button>
             <button type="button" id="btnToggleA11yDrawer" class="topbar-icon-btn" aria-expanded="false" aria-controls="a11yDrawerPanel" title="접근성 도우미 설정">⚙️ 도우미</button>
-            <button type="button" id="btnOpenStudentRecords" class="topbar-icon-btn" title="날짜별 내 기록 보기">📅 기록</button>
             <a href="teacher.html" class="topbar-icon-btn topbar-teacher-link" title="교사용 관리 사이트">👩‍🏫 교사</a>
           </div>
         </header>
@@ -117,36 +102,13 @@
     </div>
   </div>
 
-  <!-- 단계별 힌트 오버레이 모달 (화면 밖으로 밀려 스크롤되지 않도록 중앙에 선명하게 표시) -->
-  <div id="hintModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="단계별 힌트">
+  <!-- 힌트 오버레이 모달 (화면 밖으로 밀려 스크롤되지 않도록 중앙에 선명하게 표시) -->
+  <div id="hintModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="힌트">
     <div id="hintPanel" class="modal-card hint-modal-card"></div>
   </div>
 
   <!-- 칭찬 / 재도전 피드백 오버레이 카드 (스크롤 없이 즉시 확인 & 다음 문제로 1터치) -->
   <div id="feedbackOverlay" class="feedback-overlay" role="status" aria-live="polite"></div>
-
-  <!-- 학생용 날짜별 기록 요약 모달 -->
-  <div id="studentRecordsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="studentRecordsModalTitle">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2 id="studentRecordsModalTitle">📅 날짜별 내 학습 기록</h2>
-        <button type="button" id="btnCloseStudentRecords" class="btn btn-secondary btn-sm">닫기 ✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="summary-date-row">
-          <label for="studentRecordDateInput" style="font-weight:700;">날짜 선택:</label>
-          <input type="date" id="studentRecordDateInput" class="form-control" style="max-width:210px;" />
-          <button type="button" id="btnStudentRecordToday" class="btn btn-soft btn-sm">오늘</button>
-        </div>
-        <div id="studentDateChips" class="records-date-chips"></div>
-        <div id="studentRecordSummary" style="margin-bottom:12px; font-weight:700; color:#1e3a8a;"></div>
-        <div id="studentRecordList" class="summary-record-list"></div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" id="btnCloseStudentRecordsBottom" class="btn btn-primary">확인</button>
-      </div>
-    </div>
-  </div>
 
   <!-- 모듈 스크립트 (순서 유지) -->
   <script src="js/data-default.js"></script>

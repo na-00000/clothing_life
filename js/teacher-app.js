@@ -1,7 +1,7 @@
 /* ==========================================================================
    js/teacher-app.js
-   교사용 문항/선택지/단계별 힌트 추가·수정·삭제, 이미지 파일 경로 입력·실시간 미리보기,
-   기본값 복원, 날짜 선택 후 당일 학생 기록(시간순·영역별) 조회 및 CSV/JSON 내보내기
+   교사용 문항/선택지/힌트 추가·수정·삭제, 이미지 파일 경로 입력·실시간 미리보기,
+   기본값 복원 및 자체 제작 이미지 경로 점검
    ========================================================================== */
 
 (function (global) {
@@ -25,7 +25,6 @@
 
       this.bindTabEvents();
       this.bindEditorEvents();
-      this.bindRecordEvents();
       this.bindAssetCheckEvents();
 
       this.populateSampleImageDropdown(document.getElementById('domainThumbSelect'));
@@ -37,16 +36,7 @@
       this.renderQuestionList();
       this.loadSelectedQuestionIntoForm();
 
-      this.initRecordsTab();
       this.renderAssetChecker();
-
-      // Sync records if student plays in another tab simultaneously
-      global.addEventListener('storage', (e) => {
-        if (e.key === Storage.KEYS.RECORDS) {
-          this.renderTeacherDateChips();
-          this.renderRecordsView();
-        }
-      });
     },
 
     showToast(msg) {
@@ -72,10 +62,7 @@
             panel.classList.toggle('active', panel.id === targetId);
           });
 
-          if (targetId === 'panelRecords') {
-            this.renderTeacherDateChips();
-            this.renderRecordsView();
-          } else if (targetId === 'panelAssets') {
+          if (targetId === 'panelAssets') {
             this.renderAssetChecker();
           }
         });
@@ -146,8 +133,6 @@
         });
         list.appendChild(btn);
       });
-
-      this.populateRecordDomainFilter();
     },
 
     renderDomainMeta() {
@@ -181,7 +166,7 @@
         const hintCnt = Array.isArray(q.hints) ? q.hints.length : 0;
         btn.innerHTML =
           `<strong>${idx + 1}번. ${Storage.escapeHtml(q.title || '(제목 없음)')}</strong>` +
-          `<span>${typeNames[q.type] || q.type} · 힌트 ${hintCnt}단계</span>`;
+          `<span>${typeNames[q.type] || q.type} · 힌트 ${hintCnt}개</span>`;
         btn.addEventListener('click', () => {
           this.selectedQuestionId = q.id;
           this.renderQuestionList();
@@ -384,7 +369,7 @@
       container.innerHTML = '';
 
       if (hints.length === 0) {
-        container.innerHTML = '<div class="empty-state" style="padding:18px;">등록된 단계별 힌트가 없습니다. 위 버튼으로 힌트를 추가해 보세요.</div>';
+        container.innerHTML = '<div class="empty-state" style="padding:18px;">등록된 힌트가 없습니다. 위 버튼으로 힌트를 추가해 보세요.</div>';
         return;
       }
 
@@ -395,7 +380,7 @@
 
         card.innerHTML =
           `<div class="subitem-card-head">` +
-          `  <strong style="color:#92400e;">💡 ${idx + 1}단계 힌트</strong>` +
+          `  <strong style="color:#92400e;">💡 힌트 ${idx + 1}</strong>` +
           `  <div style="display:flex; gap:6px;">` +
           `    <button type="button" class="btn btn-secondary btn-sm" data-hint-up="${idx}" ${idx === 0 ? 'disabled' : ''}>▲</button>` +
           `    <button type="button" class="btn btn-secondary btn-sm" data-hint-down="${idx}" ${idx === hints.length - 1 ? 'disabled' : ''}>▼</button>` +
@@ -403,12 +388,12 @@
           `  </div>` +
           `</div>` +
           `<div class="form-group">` +
-          `  <label>힌트 단계 제목</label>` +
-          `  <input type="text" class="form-control" data-hint-title="${idx}" value="${Storage.escapeHtml(h.title || '')}" placeholder="예: 1단계: X자 교차하기" />` +
+          `  <label>힌트 제목</label>` +
+          `  <input type="text" class="form-control" data-hint-title="${idx}" value="${Storage.escapeHtml(h.title || '')}" placeholder="예: X자 교차하기" />` +
           `</div>` +
           `<div class="form-group">` +
           `  <label>힌트 안내 문구</label>` +
-          `  <textarea class="form-control" data-hint-text="${idx}" placeholder="학생이 이해하기 쉬운 단계별 안내를 입력하세요">${Storage.escapeHtml(h.text || '')}</textarea>` +
+          `  <textarea class="form-control" data-hint-text="${idx}" placeholder="학생이 이해하기 쉬운 안내를 입력하세요">${Storage.escapeHtml(h.text || '')}</textarea>` +
           `</div>` +
           `<div class="form-group" style="margin-bottom:0;">` +
           `  <label>힌트 이미지 경로 (<code>assets/images/...</code>)</label>` +
@@ -426,7 +411,7 @@
         const selEl = card.querySelector(`[data-hint-img-sel="${idx}"]`);
         const prevEl = card.querySelector(`[data-hint-preview="${idx}"]`);
         this.populateSampleImageDropdown(selEl, h.image || '');
-        this.renderPreviewBox(prevEl, h.image || '', h.title || `${idx + 1}단계 힌트`);
+        this.renderPreviewBox(prevEl, h.image || '', h.title || `힌트 ${idx + 1}`);
 
         card.querySelector(`[data-hint-title="${idx}"]`).addEventListener('input', (e) => {
           hints[idx].title = e.target.value;
@@ -539,7 +524,7 @@
           placeholder: '한 손가락 글자판으로 입력해 보세요',
           praiseText: '참 잘했어요! 스스로 멋지게 해결했어요.',
           hints: [
-            { step: 1, title: '1단계 힌트', text: '그림의 중요한 부분을 천천히 살펴보세요.', image: 'assets/images/ui/hint-bulb.svg' }
+            { step: 1, title: '힌트 1', text: '그림의 중요한 부분을 천천히 살펴보세요.', image: 'assets/images/ui/hint-bulb.svg' }
           ]
         };
         domain.questions.push(newQ);
@@ -569,26 +554,26 @@
         const nextStep = this.draftQuestion.hints.length + 1;
         this.draftQuestion.hints.push({
           step: nextStep,
-          title: `${nextStep}단계 힌트`,
+          title: `힌트 ${nextStep}`,
           text: '',
           image: 'assets/images/ui/hint-bulb.svg'
         });
         this.renderHintsEditor();
       });
 
-      // Preset shoe wear 3-step hints & shoelace 4-step hints
+      // Preset shoe wear hints & shoelace hints
       document.getElementById('btnPresetShoeWearHints').addEventListener('click', () => {
         if (!this.draftQuestion) return;
         this.draftQuestion.hints = Storage.deepClone(global.DEFAULT_SHOE_WEAR_HINTS);
         this.renderHintsEditor();
-        this.showToast('신발 신고 벗기 3단계 기본 힌트를 불러왔습니다. 저장 버튼을 눌러 확정하세요.');
+        this.showToast('신발 신고 벗기 기본 힌트를 불러왔습니다. 저장 버튼을 눌러 확정하세요.');
       });
 
       document.getElementById('btnPresetShoelaceHints').addEventListener('click', () => {
         if (!this.draftQuestion) return;
         this.draftQuestion.hints = Storage.deepClone(global.DEFAULT_SHOELACE_HINTS);
         this.renderHintsEditor();
-        this.showToast('신발끈 묶기 4단계 기본 힌트를 불러왔습니다. 저장 버튼을 눌러 확정하세요.');
+        this.showToast('신발끈 묶기 기본 힌트를 불러왔습니다. 저장 버튼을 눌러 확정하세요.');
       });
 
       // Save question
@@ -636,10 +621,10 @@
           q.simId = simSel ? simSel.value || 'tshirt-fold' : 'tshirt-fold';
         }
 
-        // Normalize hint step numbers
+        // Normalize hint numbers
         q.hints = (q.hints || []).map((h, i) => ({
           step: i + 1,
-          title: (h.title || `${i + 1}단계 힌트`).trim(),
+          title: (h.title || `힌트 ${i + 1}`).trim(),
           text: (h.text || '').trim(),
           image: (h.image || '').trim()
         }));
@@ -693,7 +678,7 @@
 
       // Reset ALL defaults
       document.getElementById('btnResetAllDefaults').addEventListener('click', () => {
-        if (!global.confirm('모든 6개 학습 영역의 문항·힌트·이미지 설정을 기본값으로 초기화할까요?\n(학생 날짜별 활동 기록은 삭제되지 않습니다.)')) {
+        if (!global.confirm('모든 6개 학습 영역의 문항·힌트·이미지 설정을 기본값으로 초기화할까요?')) {
           return;
         }
         this.gameData = Storage.resetGameData();
@@ -743,237 +728,6 @@
         };
         reader.readAsText(file, 'utf-8');
       });
-    },
-
-    /* ==================== 날짜별 학생 기록 조회 ==================== */
-    initRecordsTab() {
-      const dateInput = document.getElementById('teacherRecordDate');
-      const dates = Storage.getAvailableDates();
-      const today = Storage.getTodayDateStr();
-      dateInput.value = dates.includes(today) ? today : dates[0] || today;
-      this.populateRecordDomainFilter();
-      this.renderTeacherDateChips();
-      this.renderRecordsView();
-    },
-
-    populateRecordDomainFilter() {
-      const sel = document.getElementById('recordDomainFilter');
-      if (!sel) return;
-      const prev = sel.value || 'all';
-      let html = '<option value="all">전체 영역</option>';
-      this.gameData.domains.forEach((d, idx) => {
-        html += `<option value="${Storage.escapeHtml(d.id)}">${idx + 1}. ${Storage.escapeHtml(d.title)}</option>`;
-      });
-      sel.innerHTML = html;
-      sel.value = prev;
-    },
-
-    bindRecordEvents() {
-      const dateInput = document.getElementById('teacherRecordDate');
-      const modeSelect = document.getElementById('recordViewMode');
-      const domainFilter = document.getElementById('recordDomainFilter');
-      const studentFilter = document.getElementById('recordStudentFilter');
-
-      dateInput.addEventListener('change', () => {
-        this.renderTeacherDateChips();
-        this.renderRecordsView();
-      });
-      modeSelect.addEventListener('change', () => this.renderRecordsView());
-      domainFilter.addEventListener('change', () => this.renderRecordsView());
-      studentFilter.addEventListener('input', () => this.renderRecordsView());
-
-      document.getElementById('btnTeacherRecordToday').addEventListener('click', () => {
-        dateInput.value = Storage.getTodayDateStr();
-        this.renderTeacherDateChips();
-        this.renderRecordsView();
-      });
-
-      document.getElementById('btnExportRecordsCsv').addEventListener('click', () => {
-        const dStr = dateInput.value || Storage.getTodayDateStr();
-        const filtered = this.getFilteredRecordsForDate(dStr);
-        if (filtered.length === 0) {
-          this.showToast('다운로드할 기록이 없습니다.');
-          return;
-        }
-        const csv = Storage.exportRecordsToCSV(dStr, filtered);
-        this.downloadFile(`의생활_학생기록_${dStr}.csv`, csv, 'text/csv;charset=utf-8');
-        this.showToast(`${dStr} 기록 CSV 파일을 다운로드했습니다.`);
-      });
-
-      document.getElementById('btnExportRecordsJson').addEventListener('click', () => {
-        const all = Storage.loadAllRecords();
-        this.downloadFile(
-          `의생활_전체기록백업_${Storage.getTodayDateStr()}.json`,
-          JSON.stringify(all, null, 2),
-          'application/json;charset=utf-8'
-        );
-        this.showToast('전체 날짜별 기록 백업 파일(JSON)을 다운로드했습니다.');
-      });
-
-      document.getElementById('btnClearSelectedDateRecords').addEventListener('click', () => {
-        const dStr = dateInput.value;
-        if (!dStr) return;
-        if (!global.confirm(`${dStr} 날짜에 저장된 모든 학생 기록을 삭제할까요?`)) return;
-        Storage.clearDateRecords(dStr);
-        this.renderTeacherDateChips();
-        this.renderRecordsView();
-        this.showToast(`${dStr} 기록을 삭제했습니다.`);
-      });
-    },
-
-    renderTeacherDateChips() {
-      const wrap = document.getElementById('teacherDateChips');
-      const dateInput = document.getElementById('teacherRecordDate');
-      if (!wrap) return;
-
-      const dates = Storage.getAvailableDates();
-      const selected = dateInput ? dateInput.value : '';
-      wrap.innerHTML = '';
-
-      if (dates.length === 0) {
-        wrap.innerHTML = '<span style="color:#64748b; font-size:0.9rem;">아직 저장된 학생 활동 기록이 없습니다. 학생 화면에서 활동하면 날짜별로 자동 누적됩니다.</span>';
-        return;
-      }
-
-      dates.forEach((d) => {
-        const cnt = Storage.getRecordsByDate(d).length;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `date-chip-btn ${d === selected ? 'active' : ''}`;
-        btn.textContent = `${d} (${cnt}건)`;
-        btn.addEventListener('click', () => {
-          dateInput.value = d;
-          this.renderTeacherDateChips();
-          this.renderRecordsView();
-        });
-        wrap.appendChild(btn);
-      });
-    },
-
-    getFilteredRecordsForDate(dateStr) {
-      const domainId = document.getElementById('recordDomainFilter').value;
-      const studentQuery = document.getElementById('recordStudentFilter').value.trim().toLowerCase();
-      let records = Storage.getRecordsByDate(dateStr);
-
-      if (domainId && domainId !== 'all') {
-        records = records.filter((r) => r.domainId === domainId);
-      }
-      if (studentQuery) {
-        records = records.filter((r) => String(r.studentName || '').toLowerCase().includes(studentQuery));
-      }
-      return records;
-    },
-
-    renderRecordsView() {
-      const dateStr = document.getElementById('teacherRecordDate').value || Storage.getTodayDateStr();
-      const mode = document.getElementById('recordViewMode').value;
-      const records = this.getFilteredRecordsForDate(dateStr);
-
-      // Summary stats
-      const total = records.length;
-      const graded = records.filter((r) => r.isCorrect !== null);
-      const correct = records.filter((r) => r.isCorrect === true).length;
-      const rate = graded.length > 0 ? Math.round((correct / graded.length) * 100) : 0;
-      const hintUsed = records.filter((r) => r.usedHint).length;
-      const uniqueDomains = new Set(records.map((r) => r.domainId).filter(Boolean)).size;
-
-      document.getElementById('recordStatsGrid').innerHTML =
-        `<div class="stat-card"><div class="stat-card-label">총 입력·활동 수</div><div class="stat-card-value">${total}건</div></div>` +
-        `<div class="stat-card"><div class="stat-card-label">정답 수 (정답률)</div><div class="stat-card-value" style="color:#15803d;">${correct}건 (${rate}%)</div></div>` +
-        `<div class="stat-card"><div class="stat-card-label">단계별 힌트 활용</div><div class="stat-card-value" style="color:#d97706;">${hintUsed}건</div></div>` +
-        `<div class="stat-card"><div class="stat-card-label">참여 학습 영역</div><div class="stat-card-value" style="color:#6d28d9;">${uniqueDomains}개</div></div>`;
-
-      const container = document.getElementById('teacherRecordsContainer');
-      if (records.length === 0) {
-        container.innerHTML = `<div class="empty-state">${Storage.escapeHtml(dateStr)} 날짜에 조건과 일치하는 학생 입력 기록이 없습니다.</div>`;
-        return;
-      }
-
-      if (mode === 'timeline') {
-        container.innerHTML = this.buildRecordsTableHtml(dateStr, records);
-      } else {
-        // Group by domain
-        const groups = {};
-        records.forEach((r) => {
-          const key = r.domainTitle || '기타 활동';
-          if (!groups[key]) groups[key] = [];
-          groups[key].push(r);
-        });
-
-        container.innerHTML = Object.keys(groups)
-          .map(
-            (domainTitle) =>
-              `<div class="records-group-box">` +
-              `  <div class="records-group-head">` +
-              `    <span>📂 ${Storage.escapeHtml(domainTitle)}</span>` +
-              `    <span class="badge badge-blue">${groups[domainTitle].length}건</span>` +
-              `  </div>` +
-              this.buildRecordsTableHtml(dateStr, groups[domainTitle]) +
-              `</div>`
-          )
-          .join('');
-      }
-
-      // Bind individual record delete buttons
-      container.querySelectorAll('[data-del-rec-id]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const recId = btn.getAttribute('data-del-rec-id');
-          if (!global.confirm('이 기록 1건을 삭제할까요?')) return;
-          Storage.deleteRecord(dateStr, recId);
-          this.renderTeacherDateChips();
-          this.renderRecordsView();
-          this.showToast('선택한 기록을 삭제했습니다.');
-        });
-      });
-    },
-
-    buildRecordsTableHtml(dateStr, records) {
-      const rows = records
-        .map((r) => {
-          const resultBadge =
-            r.isCorrect === true
-              ? '<span class="badge badge-green">⭐ 정답</span>'
-              : r.isCorrect === false
-              ? '<span class="badge badge-amber">🔁 재도전</span>'
-              : '<span class="badge badge-purple">✍️ 한마디</span>';
-          const hintLabel = r.usedHint
-            ? `<span class="badge badge-amber">사용 (${r.hintStepReached || 1}단계)</span>`
-            : '<span style="color:#64748b;">미사용</span>';
-
-          return (
-            `<tr>` +
-            `  <td style="white-space:nowrap;"><strong>${Storage.escapeHtml(r.timeStr)}</strong></td>` +
-            `  <td style="white-space:nowrap;">${Storage.escapeHtml(r.studentName)}</td>` +
-            `  <td>${Storage.escapeHtml(r.domainTitle)}</td>` +
-            `  <td>${Storage.escapeHtml(r.questionTitle)}</td>` +
-            `  <td style="font-weight:700; color:#1e3a8a;">${Storage.escapeHtml(r.answer)}</td>` +
-            `  <td>${hintLabel}</td>` +
-            `  <td style="white-space:nowrap;">${resultBadge}</td>` +
-            `  <td><button type="button" class="btn btn-secondary btn-sm" data-del-rec-id="${Storage.escapeHtml(r.id)}">삭제</button></td>` +
-            `</tr>`
-          );
-        })
-        .join('');
-
-      return (
-        `<div class="records-table-wrap">` +
-        `  <table class="records-table">` +
-        `    <thead>` +
-        `      <tr>` +
-        `        <th>시각</th>` +
-        `        <th>학생</th>` +
-        `        <th>학습 영역</th>` +
-        `        <th>문항</th>` +
-        `        <th>학생 선택 / 입력 내용</th>` +
-        `        <th>힌트 사용</th>` +
-        `        <th>결과</th>` +
-        `        <th>관리</th>` +
-        `      </tr>` +
-        `    </thead>` +
-        `    <tbody>${rows}</tbody>` +
-        `  </table>` +
-        `</div>`
-      );
     },
 
     /* ==================== 이미지 경로 일괄 점검 도구 ==================== */

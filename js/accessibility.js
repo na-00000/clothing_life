@@ -507,12 +507,8 @@
       const openKbGlobalBtn = document.getElementById('btnOpenGlobalKeyboard');
       if (openKbGlobalBtn) {
         openKbGlobalBtn.addEventListener('click', () => {
-          const candidates = [
-            document.querySelector('#studentAnswerInput'),
-            document.querySelector('#reflectionMemoInput'),
-            document.querySelector('#studentNameInput')
-          ];
-          const visibleTarget = candidates.find((el) => el && el.offsetParent !== null) || candidates[2];
+          const answerInput = document.querySelector('#studentAnswerInput');
+          const visibleTarget = answerInput && answerInput.offsetParent !== null ? answerInput : null;
           this.openKeyboard(visibleTarget, [], '한 손가락 입력 글자판');
         });
       }

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" width="440" height="340">
+  <rect width="440" height="340" rx="26" fill="#ECFDF5"/>
+  <!-- Jacket opening wide from top as zipper pulls DOWN -->
+  <path d="M58 46 L156 46 L210 242 L210 286 L58 286 Z" fill="#34D399" stroke="#065F46" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M382 46 L284 46 L230 242 L230 286 L382 286 Z" fill="#10B981" stroke="#065F46" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Open teeth -->
+  <line x1="160" y1="52" x2="210" y2="236" stroke="#FDE047" stroke-width="6" stroke-dasharray="6 5"/>
+  <line x1="280" y1="52" x2="230" y2="236" stroke="#FDE047" stroke-width="6" stroke-dasharray="6 5"/>
+  <!-- Slider at bottom -->
+  <rect x="204" y="236" width="32" height="34" rx="7" fill="#F59E0B" stroke="#78350F" stroke-width="4"/>
+  <rect x="213" y="268" width="14" height="24" rx="6" fill="#FDE047" stroke="#78350F" stroke-width="3"/>
+  <!-- Big DOWNWARD arrow showing zipping ALL THE WAY DOWN -->
+  <line x1="220" y1="86" x2="220" y2="196" stroke="#2563EB" stroke-width="11" stroke-linecap="round"/>
+  <polygon points="220,222 198,188 242,188" fill="#2563EB"/>
+</svg>

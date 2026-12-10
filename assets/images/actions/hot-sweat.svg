@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" width="440" height="340">
+  <rect width="440" height="340" rx="26" fill="#FFF7ED"/>
+  <!-- Hot blazing sun -->
+  <circle cx="364" cy="68" r="36" fill="#FACC15" stroke="#EA580C" stroke-width="4.5"/>
+  <!-- Exhausted hot overheated face wearing thick winter coat collar -->
+  <path d="M124 238 Q220 206 316 238 L334 304 L106 304 Z" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="5"/>
+  <rect x="156" y="216" width="128" height="32" rx="14" fill="#EF4444" stroke="#991B1B" stroke-width="4"/>
+  <!-- Red flushed overheated face -->
+  <circle cx="220" cy="144" r="76" fill="#FED7AA" stroke="#9A3412" stroke-width="4.5"/>
+  <circle cx="176" cy="158" r="18" fill="#FB7185" opacity="0.7"/>
+  <circle cx="264" cy="158" r="18" fill="#FB7185" opacity="0.7"/>
+  <!-- Dizzy/tired eyes & panting mouth -->
+  <path d="M180 128 L202 138 L180 148" fill="none" stroke="#1E293B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M260 128 L238 138 L260 148" fill="none" stroke="#1E293B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M196 184 Q220 166 244 184" fill="none" stroke="#991B1B" stroke-width="6" stroke-linecap="round"/>
+  <!-- Large blue sweat drops dripping -->
+  <path d="M138 106 Q124 134 138 144 Q152 134 138 106 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="3"/>
+  <path d="M304 122 Q290 150 304 160 Q318 150 304 122 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="3"/>
+  <path d="M114 166 Q104 188 114 196 Q124 188 114 166 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="2.5"/>
+</svg>

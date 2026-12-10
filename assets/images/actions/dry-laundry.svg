@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" width="440" height="340">
+  <rect width="440" height="340" rx="26" fill="#F0F9FF"/>
+  <!-- Warm Sun & Breeze -->
+  <circle cx="372" cy="60" r="30" fill="#FACC15" stroke="#D97706" stroke-width="4"/>
+  <path d="M36 74 Q74 58 106 74" fill="none" stroke="#38BDF8" stroke-width="6" stroke-linecap="round"/>
+  <!-- Drying Rack Stand -->
+  <line x1="56" y1="108" x2="384" y2="108" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
+  <line x1="76" y1="108" x2="54" y2="294" stroke="#64748B" stroke-width="7" stroke-linecap="round"/>
+  <line x1="364" y1="108" x2="386" y2="294" stroke="#64748B" stroke-width="7" stroke-linecap="round"/>
+  <!-- Hanging T-shirt & Towel drying neatly -->
+  <path d="M104 114 L182 114 L212 146 L194 170 L180 158 L180 242 L106 242 L106 158 L92 170 L74 146 Z" fill="#60A5FA" stroke="#1E3A8A" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="234" y="114" width="106" height="128" rx="12" fill="#2DD4BF" stroke="#0F766E" stroke-width="4"/>
+  <!-- Clothespins -->
+  <rect x="118" y="96" width="12" height="24" rx="3" fill="#F59E0B"/><rect x="158" y="96" width="12" height="24" rx="3" fill="#F59E0B"/>
+  <rect x="252" y="96" width="12" height="24" rx="3" fill="#F59E0B"/><rect x="312" y="96" width="12" height="24" rx="3" fill="#F59E0B"/>
+</svg>

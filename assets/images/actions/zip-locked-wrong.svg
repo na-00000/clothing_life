@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" width="440" height="340">
+  <rect width="440" height="340" rx="26" fill="#FEF2F2"/>
+  <!-- Jacket pulled awkwardly upward while STILL ZIPPED SHUT -->
+  <path d="M138 112 L302 112 L352 178 L314 230 L292 204 L292 292 L148 292 L148 204 L126 230 L88 178 Z" fill="#10B981" stroke="#065F46" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Locked zipper all the way up -->
+  <line x1="220" y1="112" x2="220" y2="292" stroke="#064E3B" stroke-width="10"/>
+  <line x1="220" y1="114" x2="220" y2="290" stroke="#FDE047" stroke-width="5" stroke-dasharray="5 5"/>
+  <!-- Padlock on collar showing it's stuck shut -->
+  <rect x="200" y="96" width="40" height="34" rx="7" fill="#DC2626" stroke="#7F1D1D" stroke-width="3.5"/>
+  <path d="M208 96 V82 A12 12 0 0 1 232 82 V96" fill="none" stroke="#7F1D1D" stroke-width="5"/>
+  <!-- Struggling upward pull arrows & sweat drops -->
+  <path d="M140 72 L140 38 M300 72 L300 38" stroke="#DC2626" stroke-width="7" stroke-linecap="round"/>
+  <polygon points="140,24 128,46 152,46" fill="#DC2626"/>
+  <polygon points="300,24 288,46 312,46" fill="#DC2626"/>
+  <circle cx="172" cy="70" r="8" fill="#38BDF8"/>
+  <circle cx="268" cy="70" r="8" fill="#38BDF8"/>
+</svg>

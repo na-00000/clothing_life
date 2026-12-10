@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" width="440" height="340">
+  <rect width="440" height="340" rx="26" fill="#FEF2F2"/>
+  <rect x="0" y="256" width="440" height="84" fill="#E2E8F0"/>
+  <!-- Single stray blue-striped sock tossed on left -->
+  <g transform="translate(88,164) rotate(-32)">
+    <path d="M0 0 L46 0 L46 72 Q46 94 74 102 L92 108 Q102 114 96 128 Q88 140 68 134 L18 118 Q-4 110 0 82 Z" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="4"/>
+    <rect x="2" y="10" width="42" height="10" fill="#3B82F6"/>
+  </g>
+  <!-- Single mismatched red sock tossed far away on right -->
+  <g transform="translate(310,126) rotate(42)">
+    <path d="M0 0 L46 0 L46 72 Q46 94 74 102 L92 108 Q102 114 96 128 Q88 140 68 134 L18 118 Q-4 110 0 82 Z" fill="#FEE2E2" stroke="#991B1B" stroke-width="4"/>
+    <rect x="2" y="10" width="42" height="10" fill="#EF4444"/>
+  </g>
+  <text x="220" y="104" font-family="sans-serif" font-size="46" font-weight="700" fill="#DC2626" text-anchor="middle">?</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" width="440" height="340">
+  <rect width="440" height="340" rx="26" fill="#EFF6FF"/>
+  <!-- Speed wind lines behind running sneaker -->
+  <line x1="38" y1="146" x2="112" y2="146" stroke="#38BDF8" stroke-width="9" stroke-linecap="round"/>
+  <line x1="26" y1="186" x2="96" y2="186" stroke="#60A5FA" stroke-width="9" stroke-linecap="round"/>
+  <line x1="48" y1="224" x2="116" y2="224" stroke="#38BDF8" stroke-width="8" stroke-linecap="round"/>
+  <!-- Running sneaker tilted forward dynamically -->
+  <g transform="translate(114,116) rotate(-12)">
+    <path d="M22 92 L78 38 L152 46 L210 92 L268 104 Q286 114 280 138 L18 138 Z" fill="#16A34A" stroke="#14532D" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="14" y="136" width="272" height="24" rx="10" fill="#FFFFFF" stroke="#14532D" stroke-width="4.5"/>
+    <!-- Neatly tied bow on top -->
+    <circle cx="164" cy="54" r="11" fill="#FACC15" stroke="#B45309" stroke-width="3.5"/>
+    <ellipse cx="146" cy="48" rx="14" ry="8" fill="#FEF08A" stroke="#B45309" stroke-width="3"/>
+    <ellipse cx="182" cy="48" rx="14" ry="8" fill="#FEF08A" stroke="#B45309" stroke-width="3"/>
+  </g>
+</svg>

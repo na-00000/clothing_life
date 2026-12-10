@@ -254,7 +254,7 @@
   }
 
   function exportRecordsToCSV(dateStr, records) {
-    const headers = ['날짜', '시각', '학생 이름', '학습 영역', '문항', '활동 유형', '입력/선택 내용', '결과', '힌트 사용', '확인한 힌트 단계', '메모'];
+    const headers = ['날짜', '시각', '학생 이름', '학습 영역', '문항', '활동 유형', '입력/선택 내용', '결과', '힌트 사용', '확인한 힌트 수', '메모'];
     const csvEscape = (val) => `"${String(val == null ? '' : val).replace(/"/g, '""')}"`;
 
     const rows = [headers.map(csvEscape).join(',')];
@@ -271,7 +271,7 @@
           r.answer || '',
           resultLabel,
           r.usedHint ? '사용' : '미사용',
-          r.hintStepReached ? `${r.hintStepReached}단계` : '-',
+          r.hintStepReached ? `${r.hintStepReached}개` : '-',
           r.memo || ''
         ]
           .map(csvEscape)

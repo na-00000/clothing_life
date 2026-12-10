@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" width="440" height="340">
+  <rect width="440" height="340" rx="26" fill="#FEF2F2"/>
+  <!-- Sneaker with HEEL SQUASHED FLAT underneath foot! -->
+  <path d="M98 228 L162 214 L226 154 L302 192 L370 206 Q392 216 386 244 L92 244 Q84 234 98 228 Z" fill="#64748B" stroke="#1E293B" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="86" y="242" width="306" height="26" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="4.5"/>
+  <!-- Foot stomping directly onto the collapsed heel -->
+  <path d="M132 54 L198 54 L198 186 Q198 214 252 222 L286 226 L124 226 Q112 212 122 178 Z" fill="#FED7AA" stroke="#9A3412" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Red crush highlight circle & downward stomp arrow -->
+  <circle cx="142" cy="224" r="36" fill="none" stroke="#DC2626" stroke-width="5" stroke-dasharray="8 5"/>
+  <line x1="94" y1="118" x2="124" y2="178" stroke="#DC2626" stroke-width="8" stroke-linecap="round"/>
+  <polygon points="132,194 110,174 134,164" fill="#DC2626"/>
+</svg>

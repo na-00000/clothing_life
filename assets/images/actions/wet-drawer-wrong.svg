@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" width="440" height="340">
+  <rect width="440" height="340" rx="26" fill="#FEF2F2"/>
+  <!-- Wooden drawer open with dripping wet clothes stuffed inside -->
+  <rect x="90" y="156" width="260" height="134" rx="14" fill="#FDE68A" stroke="#92400E" stroke-width="5"/>
+  <circle cx="220" cy="224" r="10" fill="#92400E"/>
+  <!-- Soggy wet blue shirt bulging out with water drops & stink lines -->
+  <path d="M114 156 Q160 104 224 126 Q282 104 326 156 Z" fill="#3B82F6" stroke="#1E3A8A" stroke-width="4.5"/>
+  <!-- Dripping water droplets -->
+  <path d="M138 176 Q128 198 138 206 Q148 198 138 176 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="3"/>
+  <path d="M298 182 Q288 204 298 212 Q308 204 298 182 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="3"/>
+  <!-- Musty odor wavy lines rising -->
+  <path d="M168 96 Q156 76 168 56 M220 92 Q208 72 220 52 M272 96 Q260 76 272 56" fill="none" stroke="#65A30D" stroke-width="6" stroke-linecap="round"/>
+</svg>
